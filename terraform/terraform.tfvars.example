@@ -1,0 +1,6 @@
+# Copie para terraform.tfvars só se quiser mudar algum padrão de variables.tf.
+# terraform.tfvars fica fora do git (pode conter seu IP).
+
+# ssh_cidr = "203.0.113.10/32"   # exemplo; vazio = detecta o IP atual automaticamente
+# disco_gb = 115
+# minutos_ociosa_para_parar = 60

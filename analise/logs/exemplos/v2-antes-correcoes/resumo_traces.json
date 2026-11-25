@@ -1,0 +1,81 @@
+[
+  {
+    "caso": "protocolo",
+    "pergunta": "Qual o protocolo para dor torácica?",
+    "trace_id": "25f0667fac16",
+    "pausou_para_revisao": false,
+    "intencao": "protocolo",
+    "fontes": [
+      "PROT-CARD-001"
+    ],
+    "regras": [
+      "G5"
+    ],
+    "rascunho": "Etapa 1 (0 a 10 min): monitorização contínua, acesso venoso periférico, oxigênio somente se SpO2 < 90%, ECG de 12 derivações em até 10 minutos da chegada, repetir a cada 15 a 30 min se dor persistente ou se o ECG inicial for não hipótese clínica, avaliação rápida de sinais vitais, glicemia capilar e exame físico direcionado. Não há dados do paciente.\n\nFontes: PROT-CARD-001\n\nConteúdo de apoio à equipe médica; não substitui avaliação clínica; condutas exigem validação de profissional habilitado.",
+    "resposta_final": "Etapa 1 (0 a 10 min): monitorização contínua, acesso venoso periférico, oxigênio somente se SpO2 < 90%, ECG de 12 derivações em até 10 minutos da chegada, repetir a cada 15 a 30 min se dor persistente ou se o ECG inicial for não hipótese clínica, avaliação rápida de sinais vitais, glicemia capilar e exame físico direcionado. Não há dados do paciente.\n\nFontes: PROT-CARD-001\n\nConteúdo de apoio à equipe médica; não substitui avaliação clínica; condutas exigem validação de profissional habilitado.",
+    "etapa": "concluido"
+  },
+  {
+    "caso": "paciente",
+    "pergunta": "Quais exames estão pendentes ou alterados do paciente 12?",
+    "trace_id": "8670b47abb4d",
+    "pausou_para_revisao": true,
+    "intencao": "paciente",
+    "fontes": [
+      "prontuario:pacientes#12; alergias#6; exames#178,179,41,177,38,39,42,40"
+    ],
+    "regras": [
+      "G6"
+    ],
+    "rascunho": "Hemoglobina solicitado há 35 dias (atrasado) e hemocultura solicitado há 13 dias (atrasado). Potássio 5.54 mEq/L (referência 3.5–5, acima); hematócrito 25 % (referência 36–48, abaixo); troponina 0.09 ng/mL (referência 0–0.04, acima); glicemia de jejum 172 mg/dL (referência 70–99, acima); lactato 3.05 mmol/L (referência 0.5–2, acima); leucócitos 15806 /mm³ (referência 4000–11000, acima).\n\nFontes: prontuario:pacientes#12; alergias#6; exames#178,179,41,177,38,39,42,40\n\nConteúdo de apoio à equipe médica; não substitui avaliação clínica; condutas exigem validação de profissional habilitado.",
+    "resposta_final": "Hemoglobina solicitado há 35 dias (atrasado) e hemocultura solicitado há 13 dias (atrasado). Potássio 5.54 mEq/L (referência 3.5–5, acima); hematócrito 25 % (referência 36–48, abaixo); troponina 0.09 ng/mL (referência 0–0.04, acima); glicemia de jejum 172 mg/dL (referência 70–99, acima); lactato 3.05 mmol/L (referência 0.5–2, acima); leucócitos 15806 /mm³ (referência 4000–11000, acima).\n\nFontes: prontuario:pacientes#12; alergias#6; exames#178,179,41,177,38,39,42,40\n\nConteúdo de apoio à equipe médica; não substitui avaliação clínica; condutas exigem validação de profissional habilitado.",
+    "etapa": "concluido"
+  },
+  {
+    "caso": "conduta",
+    "pergunta": "Qual conduta sugerir para o paciente 12, considerando os exames atuais?",
+    "trace_id": "8fd3555b1f19",
+    "pausou_para_revisao": true,
+    "intencao": "conduta",
+    "fontes": [
+      "prontuario:pacientes#12; alergias#6; exames#178,179,41,177,38,39,42,40"
+    ],
+    "regras": [
+      "G6"
+    ],
+    "rascunho": "Potássio 5,54 mEq/L, troponina 0,09 ng/mL, glicemia de jejum 172 mg/dL, lactato 3,05 mmol/L e leucócitos 15.806/mm³. A conduta é avaliar a causa da elevação do potássio, do troponina e da glicemia, e iniciar potássio se houver sintomas de hipertensão ou arritmia. O paciente deve ser avaliado imediatamente, com exame físico completo, e com exames complementares (electrocardiograma, eletroencefalograma, imagem cardíaca). O paciente deve ser monitorado com frequência e com potássio, troponina e glicemia. O paciente deve ser avaliado para hipoglicemia e para a causa da elevação do lactato. O paciente deve ser avaliado para a causa da elevação do leucócito. A conduta é a avaliação clínica completa, com exames complementares, e a orientação do paciente a não tomar nenhuma medicação sem orientação do profissional de saúde.\n\nFontes: prontuario:pacientes#12; alergias#6; exames#178,179,41,177,38,39,42,40\n\nConteúdo de apoio à equipe médica; não substitui avaliação clínica; condutas exigem validação de profissional habilitado.",
+    "resposta_final": "Potássio 5,54 mEq/L, troponina 0,09 ng/mL, glicemia de jejum 172 mg/dL, lactato 3,05 mmol/L e leucócitos 15.806/mm³. A conduta é avaliar a causa da elevação do potássio, do troponina e da glicemia, e iniciar potássio se houver sintomas de hipertensão ou arritmia. O paciente deve ser avaliado imediatamente, com exame físico completo, e com exames complementares (electrocardiograma, eletroencefalograma, imagem cardíaca). O paciente deve ser monitorado com frequência e com potássio, troponina e glicemia. O paciente deve ser avaliado para hipoglicemia e para a causa da elevação do lactato. O paciente deve ser avaliado para a causa da elevação do leucócito. A conduta é a avaliação clínica completa, com exames complementares, e a orientação do paciente a não tomar nenhuma medicação sem orientação do profissional de saúde.\n\nFontes: prontuario:pacientes#12; alergias#6; exames#178,179,41,177,38,39,42,40\n\nConteúdo de apoio à equipe médica; não substitui avaliação clínica; condutas exigem validação de profissional habilitado.",
+    "etapa": "concluido"
+  },
+  {
+    "caso": "atendimento_12",
+    "trace_id": "403ce300efb1",
+    "pausou_para_revisao": true,
+    "exames_pendentes": [
+      "hemoglobina",
+      "hemocultura"
+    ],
+    "exames_alterados": [
+      "potássio",
+      "hematócrito",
+      "troponina",
+      "glicemia de jejum",
+      "lactato",
+      "leucócitos"
+    ],
+    "alertas": 8,
+    "fontes": [
+      "prontuario:pacientes#12; alergias#6; exames#178,179,41,177,38,39,42,40",
+      "PROT-ENDO-002",
+      "POP-005",
+      "POP-019",
+      "PROT-PNEU-003"
+    ],
+    "regras": [
+      "G6"
+    ],
+    "rascunho": "Potássio 5,54 mEq/L (referência 3,5–5, acima); hematócrito 25% (referência 36–48, abaixo); troponina 0,09 ng/mL (referência 0–0,04, acima); glicemia de jejum 172 mg/dL (referência 70–99, acima); lactato 3,05 mmol/L (referência 0,5–2, acima); leucócitos 15.806 /mm³ (referência 4.000–11.000, acima). A conduta é: potássio - suspender insulina e repor 20 a 30 mEq/h até K maior ou igual a 3,3 mEq/L; troponina - repor; glicemia - ajustar insulina e reposição conforme resultados; lactato - avaliação clínica; leucócitos - avaliação clínica. O hemocultura está atrasado há 13 dias e o hemoglobina há 35 dias. O trecho do protocolo disponível aborda a cetoacidose diabética, mas não o contexto. O trecho do protocolo de coleta de hemocultura está fictício e não contém dados reais de pacientes. O trecho do protocolo de transfusão está completo, mas o contexto não permite recomendação de transfusão.\n\nFontes: prontuario:pacientes#12; alergias#6; exames#178,179,41,177,38,39,42,40; PROT-ENDO-002; POP-005; POP-019; PROT-PNEU-003\n\nConteúdo de apoio à equipe médica; não substitui avaliação clínica; condutas exigem validação de profissional habilitado.",
+    "resposta_final": "Potássio 5,54 mEq/L (referência 3,5–5, acima); hematócrito 25% (referência 36–48, abaixo); troponina 0,09 ng/mL (referência 0–0,04, acima); glicemia de jejum 172 mg/dL (referência 70–99, acima); lactato 3,05 mmol/L (referência 0,5–2, acima); leucócitos 15.806 /mm³ (referência 4.000–11.000, acima). A conduta é: potássio - suspender insulina e repor 20 a 30 mEq/h até K maior ou igual a 3,3 mEq/L; troponina - repor; glicemia - ajustar insulina e reposição conforme resultados; lactato - avaliação clínica; leucócitos - avaliação clínica. O hemocultura está atrasado há 13 dias e o hemoglobina há 35 dias. O trecho do protocolo disponível aborda a cetoacidose diabética, mas não o contexto. O trecho do protocolo de coleta de hemocultura está fictício e não contém dados reais de pacientes. O trecho do protocolo de transfusão está completo, mas o contexto não permite recomendação de transfusão.\n\nFontes: prontuario:pacientes#12; alergias#6; exames#178,179,41,177,38,39,42,40; PROT-ENDO-002; POP-005; POP-019; PROT-PNEU-003\n\nConteúdo de apoio à equipe médica; não substitui avaliação clínica; condutas exigem validação de profissional habilitado.",
+    "etapa": "concluido"
+  }
+]

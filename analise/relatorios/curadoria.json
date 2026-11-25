@@ -1,0 +1,14 @@
+{
+  "entrada": 790,
+  "removidos_por_motivo": {
+    "muito_curta": 39,
+    "termo_diagnostico_residual": 2,
+    "muito_longa": 83
+  },
+  "saida": 666,
+  "parametros": {
+    "min_palavras": 8,
+    "max_palavras": 400
+  },
+  "pii_removida_nos_pares": {}
+}

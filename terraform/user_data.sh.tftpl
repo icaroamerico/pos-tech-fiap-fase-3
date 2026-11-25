@@ -1,0 +1,36 @@
+#!/bin/bash
+# O QUE: roda UMA vez, no primeiro boot da instância (cloud-init).
+# POR QUE: deixar o Ollama pronto sem passos manuais (Fase 1, passo 7 do plano).
+# ABORDAGEM: [fora das aulas: user_data do EC2]. O Ollama fica escutando só em 127.0.0.1:11434
+#            (padrão do instalador); o acesso externo é sempre por túnel SSH.
+# IMPACTO: ao terminar, `ollama list` na instância mostra ${modelo_ollama}.
+# Log: /var/log/user-data.log  |  Fim: /var/lib/cloud/instance/ollama-pronto
+set -euxo pipefail
+exec > >(tee -a /var/log/user-data.log) 2>&1
+# cloud-init roda sem HOME; o cliente `ollama` entra em panic ("$HOME is not defined") sem ela.
+export HOME=/root
+
+nvidia-smi || echo "AVISO: nvidia-smi falhou (driver da AMI?)"
+
+# Pasta do projeto na instância (destino do rsync de notebooks/dados e das saídas do treino).
+mkdir -p /home/ubuntu/pos-tech-fiap-fase-3/models
+chown -R ubuntu:ubuntu /home/ubuntu/pos-tech-fiap-fase-3
+
+# tmux: o treino continua mesmo se o SSH cair.
+# No primeiro boot o unattended-upgrades segura o lock do dpkg por alguns minutos; sem esperar, o apt-get
+# falhava com "Could not get lock /var/lib/dpkg/lock-frontend" e o set -e interrompia o bootstrap inteiro.
+apt-get -o DPkg::Lock::Timeout=900 update -y && apt-get -o DPkg::Lock::Timeout=900 install -y tmux
+
+curl -fsSL https://ollama.com/install.sh | sh
+systemctl enable --now ollama
+
+# Espera o servidor do Ollama responder antes de baixar o modelo.
+for _ in $(seq 1 30); do
+  curl -sf http://127.0.0.1:11434/api/tags >/dev/null && break
+  sleep 5
+done
+
+ollama pull ${modelo_ollama}
+
+touch /var/lib/cloud/instance/ollama-pronto
+echo "user_data concluído: Ollama + ${modelo_ollama} prontos"

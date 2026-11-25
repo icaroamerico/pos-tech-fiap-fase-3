@@ -1,0 +1,110 @@
+{
+  "execucoes": [
+    {
+      "etapa": "docs",
+      "modelo": "claude-haiku-5-5",
+      "data": "2026-11-25T01:41:53",
+      "duracao_s": 164.0,
+      "resultado": {
+        "documentos_existentes": 17,
+        "gerados": 81,
+        "falhas": 0,
+        "pii_inserida": {
+          "NOME": 60,
+          "CPF": 60,
+          "RG": 60,
+          "CARTAO_SUS": 60,
+          "TELEFONE": 60,
+          "EMAIL": 60,
+          "ENDERECO": 60,
+          "CEP": 60
+        },
+        "documentos": 98
+      },
+      "chamadas": 81,
+      "saidas_truncadas": 0,
+      "tokens_entrada": 29171,
+      "tokens_saida": 205006,
+      "gasto_estimado_usd": 0.1054,
+      "preco_referencia_usd_por_m": {
+        "entrada": 0.1,
+        "saida": 0.5
+      },
+      "falhas": 0,
+      "falhas_detalhe": []
+    },
+    {
+      "etapa": "qa",
+      "modelo": "claude-haiku-5-5",
+      "data": "2026-11-25T01:44:36",
+      "duracao_s": 127.2,
+      "resultado": {
+        "pares_documento": 340,
+        "pares_contextuais": 50,
+        "documentos_com_pares": 98
+      },
+      "chamadas": 148,
+      "saidas_truncadas": 0,
+      "tokens_entrada": 258202,
+      "tokens_saida": 153256,
+      "gasto_estimado_usd": 0.1024,
+      "preco_referencia_usd_por_m": {
+        "entrada": 0.1,
+        "saida": 0.5
+      },
+      "falhas": 0,
+      "falhas_detalhe": []
+    },
+    {
+      "etapa": "medquad",
+      "modelo": "claude-haiku-5-5",
+      "data": "2026-11-25T01:52:15",
+      "duracao_s": 450.7,
+      "resultado": {
+        "pares_traduzidos": 390
+      },
+      "chamadas": 123,
+      "saidas_truncadas": 0,
+      "tokens_entrada": 348820,
+      "tokens_saida": 528162,
+      "gasto_estimado_usd": 0.299,
+      "preco_referencia_usd_por_m": {
+        "entrada": 0.1,
+        "saida": 0.5
+      },
+      "falhas": 10,
+      "falhas_detalhe": [
+        "medquad:medquad-5-0000070-3: Error code: 429 - {'type': 'error', 'error': {'type': 'rate_limit_error', 'message': \"This request would exceed your organization's rate limit of 80,000 output ",
+        "medquad:medquad-9-0000258-3: Error code: 429 - {'type': 'error', 'error': {'type': 'rate_limit_error', 'message': \"This request would exceed your organization's rate limit of 80,000 output ",
+        "medquad:medquad-9-0000272-4: Error code: 429 - {'type': 'error', 'error': {'type': 'rate_limit_error', 'message': \"This request would exceed your organization's rate limit of 80,000 output ",
+        "medquad:medquad-5-0000144-9: Error code: 429 - {'type': 'error', 'error': {'type': 'rate_limit_error', 'message': \"This request would exceed your organization's rate limit of 80,000 output ",
+        "medquad:medquad-9-0000212-2: Error code: 429 - {'type': 'error', 'error': {'type': 'rate_limit_error', 'message': \"This request would exceed your organization's rate limit of 80,000 output ",
+        "medquad:medquad-6-0000068-2: Error code: 429 - {'type': 'error', 'error': {'type': 'rate_limit_error', 'message': \"This request would exceed your organization's rate limit of 80,000 output ",
+        "medquad:medquad-5-0000001-9: Error code: 429 - {'type': 'error', 'error': {'type': 'rate_limit_error', 'message': \"This request would exceed your organization's rate limit of 80,000 output ",
+        "medquad:medquad-6-0000105-4: Error code: 429 - {'type': 'error', 'error': {'type': 'rate_limit_error', 'message': \"This request would exceed your organization's rate limit of 80,000 output ",
+        "medquad:medquad-8-0000020-6: Error code: 429 - {'type': 'error', 'error': {'type': 'rate_limit_error', 'message': \"This request would exceed your organization's rate limit of 80,000 output ",
+        "medquad:medquad-5-0000210-6: Error code: 429 - {'type': 'error', 'error': {'type': 'rate_limit_error', 'message': \"This request would exceed your organization's rate limit of 80,000 output "
+      ]
+    },
+    {
+      "etapa": "medquad",
+      "modelo": "claude-haiku-5-5",
+      "data": "2026-11-25T01:55:45",
+      "duracao_s": 141.1,
+      "resultado": {
+        "pares_traduzidos": 400
+      },
+      "chamadas": 9,
+      "saidas_truncadas": 0,
+      "tokens_entrada": 41522,
+      "tokens_saida": 43696,
+      "gasto_estimado_usd": 0.026,
+      "preco_referencia_usd_por_m": {
+        "entrada": 0.1,
+        "saida": 0.5
+      },
+      "falhas": 0,
+      "falhas_detalhe": []
+    }
+  ]
+}

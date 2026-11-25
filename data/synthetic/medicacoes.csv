@@ -1,0 +1,67 @@
+id,paciente_id,medicamento,dose,frequencia,inicio
+1,3,losartana,500 mg,12/12h,2024-12-22
+2,4,sulfato ferroso,10 mg,se necessário,2025-11-03
+3,4,nitroglicerina,1 comprimido,12/12h,2025-06-05
+4,5,salbutamol,1 comprimido,12/12h,2025-10-22
+5,5,ácido acetilsalicílico,1 comprimido,1x/dia,2025-03-05
+6,6,anlodipino,500 mg,1x/dia,2025-03-16
+7,7,piperacilina-tazobactam,50 mg,12/12h,2026-08-04
+8,8,clopidogrel,50 mg,se necessário,2025-07-04
+9,10,furosemida,50 mg,12/12h,2024-12-21
+10,10,gliclazida,500 mg,se necessário,2025-12-20
+11,11,brometo de ipratrópio,500 mg,1x/dia,2026-07-22
+12,11,ceftriaxona,10 mg,12/12h,2026-02-03
+13,14,alteplase,500 mg,12/12h,2025-03-24
+14,14,carvedilol,500 mg,1x/dia,2026-07-20
+15,15,cloreto de potássio,50 mg,1x/dia,2026-01-01
+16,15,sulfametoxazol-trimetoprima,500 mg,12/12h,2025-08-25
+17,15,hidrocortisona,10 mg,8/8h,2025-07-20
+18,16,sulfametoxazol-trimetoprima,50 mg,se necessário,2026-03-04
+19,16,difenidramina,1 comprimido,1x/dia,2024-10-01
+20,16,metformina,conforme prescrição,se necessário,2026-03-29
+21,17,noradrenalina,500 mg,12/12h,2026-02-03
+22,17,anlodipino,500 mg,8/8h,2025-05-04
+23,18,"soro fisiológico 0,9%",50 mg,12/12h,2026-02-02
+24,18,ácido acetilsalicílico,50 mg,se necessário,2026-10-10
+25,18,espironolactona,50 mg,8/8h,2024-12-24
+26,21,adrenalina,50 mg,1x/dia,2025-08-22
+27,21,nitrofurantoína,500 mg,se necessário,2024-11-14
+28,22,gliclazida,500 mg,8/8h,2025-04-18
+29,22,insulina NPH,conforme prescrição,12/12h,2026-08-13
+30,23,ibuprofeno,conforme prescrição,12/12h,2026-04-26
+31,24,prednisona,conforme prescrição,1x/dia,2025-03-31
+32,25,azitromicina,conforme prescrição,se necessário,2025-02-26
+33,25,furosemida,10 mg,12/12h,2024-09-05
+34,26,hidroclorotiazida,conforme prescrição,12/12h,2026-02-11
+35,26,paracetamol,10 mg,12/12h,2025-08-30
+36,28,carvedilol,10 mg,1x/dia,2025-01-04
+37,28,metoclopramida,10 mg,se necessário,2025-09-11
+38,30,ciprofloxacino,50 mg,8/8h,2025-12-03
+39,30,noradrenalina,10 mg,se necessário,2025-07-30
+40,30,"soro fisiológico 0,9%",500 mg,12/12h,2024-11-24
+41,31,anlodipino,50 mg,8/8h,2025-11-27
+42,33,paracetamol,conforme prescrição,se necessário,2026-01-18
+43,33,gliclazida,10 mg,12/12h,2026-08-25
+44,35,"soro fisiológico 0,9%",500 mg,8/8h,2024-07-11
+45,36,brometo de ipratrópio,50 mg,1x/dia,2025-02-12
+46,36,espironolactona,10 mg,8/8h,2025-02-22
+47,37,sulfato ferroso,conforme prescrição,se necessário,2025-02-16
+48,37,ciprofloxacino,50 mg,8/8h,2026-10-06
+49,37,nitrofurantoína,500 mg,12/12h,2025-08-11
+50,38,insulina NPH,1 comprimido,1x/dia,2026-01-29
+51,39,amoxicilina,10 mg,8/8h,2025-07-27
+52,40,metformina,10 mg,8/8h,2025-08-01
+53,40,ácido acetilsalicílico,10 mg,se necessário,2026-07-30
+54,41,carvedilol,500 mg,se necessário,2024-06-03
+55,41,nitrofurantoína,conforme prescrição,8/8h,2025-03-04
+56,45,anlodipino,conforme prescrição,se necessário,2026-10-20
+57,45,metoclopramida,50 mg,1x/dia,2024-06-09
+58,46,nitroglicerina,10 mg,se necessário,2025-05-21
+59,47,gliclazida,1 comprimido,12/12h,2025-03-02
+60,48,paracetamol,conforme prescrição,se necessário,2024-08-01
+61,48,sulfato ferroso,10 mg,12/12h,2025-12-14
+62,48,soro fisiológico nasal,10 mg,se necessário,2025-06-13
+63,49,azitromicina,1 comprimido,8/8h,2025-12-26
+64,49,sulfato ferroso,50 mg,12/12h,2025-03-09
+65,50,ceftriaxona,50 mg,12/12h,2026-05-26
+66,50,ácido acetilsalicílico,1 comprimido,12/12h,2024-10-31

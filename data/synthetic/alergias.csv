@@ -1,0 +1,22 @@
+id,paciente_id,alergia,gravidade
+1,1,penicilina,grave
+2,3,contraste iodado,grave
+3,7,dipirona,moderada
+4,8,dipirona,leve
+5,11,cefalosporinas,grave
+6,12,sulfa,grave
+7,16,contraste iodado,grave
+8,17,cefalosporinas,leve
+9,21,cefalosporinas,grave
+10,22,dipirona,moderada
+11,23,dipirona,moderada
+12,24,dipirona,moderada
+13,26,cefalosporinas,grave
+14,28,AINEs,moderada
+15,30,dipirona,leve
+16,35,látex,moderada
+17,36,penicilina,grave
+18,44,sulfa,leve
+19,46,látex,moderada
+20,47,látex,grave
+21,48,penicilina,moderada

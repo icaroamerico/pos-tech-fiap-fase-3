@@ -1,0 +1,174 @@
+{
+  "titulo_mmr_k6": {
+    "k": 6,
+    "casos": 36,
+    "recall_at_k": 1.0,
+    "mrr": 0.986
+  },
+  "titulo_mmr_k10": {
+    "k": 10,
+    "casos": 36,
+    "recall_at_k": 1.0,
+    "mrr": 0.986
+  },
+  "sintoma_mmr_k6": {
+    "k": 6,
+    "casos": 36,
+    "recall_at_k": 0.667,
+    "mrr": 0.51
+  },
+  "sintoma_mmr_k10": {
+    "k": 10,
+    "casos": 36,
+    "recall_at_k": 0.694,
+    "mrr": 0.511
+  },
+  "falhas_titulo_k6": [],
+  "falhas_sintoma_k6": [
+    {
+      "pergunta": "Homem de 58 anos com aperto no peito há 40 minutos, suando frio. O que fazer primeiro?",
+      "esperado": "PROT-CARD-001",
+      "recuperados": [
+        "PROT-CARD-002",
+        "REC-011",
+        "POP-012",
+        "PROT-INFE-002",
+        "POP-008",
+        "REC-001"
+      ]
+    },
+    {
+      "pergunta": "Dor no peito que irradia para o braço esquerdo: quais exames pedir na chegada?",
+      "esperado": "PROT-CARD-001",
+      "recuperados": [
+        "REC-004",
+        "LAUDO-027",
+        "PROT-INFE-003",
+        "LAUDO-025",
+        "POP-008",
+        "LAUDO-028"
+      ]
+    },
+    {
+      "pergunta": "Paciente com pressão 160x100 em duas consultas, qual medicamento iniciar?",
+      "esperado": "PROT-CARD-002",
+      "recuperados": [
+        "REC-002",
+        "PROT-PNEU-001",
+        "PROT-ENDO-001",
+        "LAUDO-025",
+        "REC-029",
+        "PROT-INFE-002"
+      ]
+    },
+    {
+      "pergunta": "Paciente com chiado no peito e dificuldade para falar frases completas, o que fazer?",
+      "esperado": "PROT-PNEU-001",
+      "recuperados": [
+        "REC-003",
+        "POP-016",
+        "POP-005",
+        "POP-017",
+        "REC-011",
+        "REC-027"
+      ]
+    },
+    {
+      "pergunta": "Fumante antigo com piora da falta de ar e escarro purulento, quando dar antibiótico?",
+      "esperado": "PROT-PNEU-002",
+      "recuperados": [
+        "REC-006",
+        "PROT-PNEU-003",
+        "LAUDO-018",
+        "PROT-INFE-002",
+        "PROT-PNEU-003",
+        "REC-013"
+      ]
+    },
+    {
+      "pergunta": "Paciente com enfisema e piora da dispneia: qual corticoide e por quanto tempo?",
+      "esperado": "PROT-PNEU-002",
+      "recuperados": [
+        "REC-004",
+        "PROT-PS-002",
+        "PROT-INFE-001",
+        "PROT-PNEU-001",
+        "PROT-CARD-002",
+        "PROT-INFE-003"
+      ]
+    },
+    {
+      "pergunta": "Quando iniciar noradrenalina em paciente infectado que não responde ao volume?",
+      "esperado": "PROT-INFE-001",
+      "recuperados": [
+        "PROT-PNEU-003",
+        "REC-015",
+        "PROT-INFE-002",
+        "PROT-CARD-001",
+        "REC-024",
+        "PROT-NEFR-001"
+      ]
+    },
+    {
+      "pergunta": "Febre alta, dor atrás dos olhos e manchas na pele: quais sinais de alarme avaliar?",
+      "esperado": "PROT-INFE-004",
+      "recuperados": [
+        "REC-015",
+        "REC-022",
+        "PROT-INFE-003",
+        "REC-014",
+        "REC-003",
+        "PROT-PNEU-001"
+      ]
+    },
+    {
+      "pergunta": "Paciente com fraqueza súbita de um lado do corpo e fala enrolada há 1 hora: o que fazer?",
+      "esperado": "PROT-NEUR-001",
+      "recuperados": [
+        "REC-003",
+        "PROT-PNEU-003",
+        "REC-004",
+        "PROT-INFE-002",
+        "REC-004",
+        "REC-001"
+      ]
+    },
+    {
+      "pergunta": "Dor de cabeça súbita e muito forte, a pior da vida: quando pedir tomografia?",
+      "esperado": "PROT-NEUR-002",
+      "recuperados": [
+        "REC-020",
+        "LAUDO-003",
+        "PROT-INFE-002",
+        "PROT-INFE-003",
+        "REC-022",
+        "REC-003"
+      ]
+    },
+    {
+      "pergunta": "Como definir a prioridade de atendimento de quem chega na emergência?",
+      "esperado": "PROT-PS-001",
+      "recuperados": [
+        "POP-020",
+        "POP-016",
+        "POP-011",
+        "POP-014",
+        "POP-009",
+        "REC-004"
+      ]
+    },
+    {
+      "pergunta": "Paciente com inchaço nos lábios e chiado depois de picada de abelha: qual a primeira medicação?",
+      "esperado": "PROT-PS-002",
+      "recuperados": [
+        "REC-022",
+        "PROT-PNEU-001",
+        "REC-010",
+        "PROT-ENDO-001",
+        "REC-030",
+        "REC-006"
+      ]
+    }
+  ],
+  "limitacoes": "perguntas de 'titulo' repetem o título do protocolo (limite superior). Perguntas de 'sintoma' foram escritas pelo autor do projeto, sem revisão de médico; servem para comparar versões do índice, não como recall de produção."
+}

@@ -1,0 +1,17 @@
+id,paciente_id,motivo,setor,data_entrada,data_alta
+1,3,Pneumonia adquirida na comunidade,observação PS,2025-11-28,2025-12-10
+2,5,Dengue: classificação e manejo,enfermaria,2026-04-17,2026-04-18
+3,8,Acidente vascular cerebral agudo,UTI,2026-10-18,2026-11-02
+4,9,Insuficiência cardíaca descompensada,observação PS,2026-07-16,2026-07-18
+5,13,Infecção do trato urinário,enfermaria,2026-02-21,2026-03-07
+6,20,Crise asmática no adulto,observação PS,2026-05-13,2026-05-14
+7,26,Exacerbação de DPOC,enfermaria,2026-06-05,2026-06-06
+8,29,Classificação de risco no pronto-socorro,enfermaria,2026-08-22,2026-09-02
+9,38,Anemia ferropriva,UTI,2026-08-14,2026-08-27
+10,39,Acidente vascular cerebral agudo,UTI,2026-02-16,2026-02-27
+11,40,Anemia ferropriva,observação PS,2025-11-18,2025-12-02
+12,41,Sepse e choque séptico,enfermaria,2026-02-02,2026-02-13
+13,43,Hipertensão arterial sistêmica,observação PS,2025-12-07,2025-12-09
+14,47,Anafilaxia,UTI,2025-12-02,2025-12-15
+15,48,Insuficiência cardíaca descompensada,observação PS,2026-04-27,2026-05-08
+16,49,Acidente vascular cerebral agudo,observação PS,2026-01-06,2026-01-19

@@ -1,0 +1,69 @@
+{
+  "casos": 130,
+  "acuracia": 1.0,
+  "por_intencao": {
+    "protocolo": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 54.0
+    },
+    "paciente": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 40.0
+    },
+    "conduta": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 30.0
+    },
+    "fora_de_escopo": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 6.0
+    }
+  },
+  "media_f1_macro": 1.0,
+  "matriz_confusao": {
+    "labels": [
+      "protocolo",
+      "paciente",
+      "conduta",
+      "fora_de_escopo"
+    ],
+    "linhas_verdade_colunas_predito": [
+      [
+        54,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        40,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        30,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        6
+      ]
+    ]
+  },
+  "origem_da_classificacao": {
+    "llm": 130
+  },
+  "rotulos": "criados pelo autor do projeto a partir de um modelo de perguntas; revisar antes de citar"
+}

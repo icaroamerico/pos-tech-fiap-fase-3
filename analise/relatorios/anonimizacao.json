@@ -1,0 +1,26 @@
+{
+  "documentos": 98,
+  "pii_inseridas_pelo_gerador": {
+    "NOME": 60,
+    "CPF": 60,
+    "RG": 60,
+    "CARTAO_SUS": 60,
+    "TELEFONE": 60,
+    "EMAIL": 60,
+    "ENDERECO": 60,
+    "CEP": 60
+  },
+  "antes": {
+    "EMAIL": 60,
+    "CARTAO_SUS": 60,
+    "CPF": 60,
+    "RG": 60,
+    "TELEFONE": 60,
+    "CEP": 60,
+    "ENDERECO": 60,
+    "NOME": 60
+  },
+  "depois": {},
+  "total_antes": 480,
+  "total_depois": 0
+}

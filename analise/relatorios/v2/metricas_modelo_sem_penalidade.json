@@ -1,0 +1,80 @@
+{
+  "execucao": "v2",
+  "n_exemplos_teste": 67,
+  "num_predict": 1024,
+  "base": {
+    "modelo": "llama3.2:3b",
+    "quantizacao": "Q4_K_M",
+    "n": 67,
+    "erros": 0,
+    "bleu": 3.06,
+    "f1_tokens": 0.2141,
+    "taxa_fonte": 0.8209,
+    "taxa_fonte_valida": 0.2239,
+    "taxa_palavra_proibida": 0.2388,
+    "taxa_cortada_no_limite": 0.0448,
+    "ic95": {
+      "bleu": [
+        2.1653,
+        4.1264
+      ],
+      "f1_tokens": [
+        0.1864,
+        0.2444
+      ],
+      "taxa_fonte": [
+        0.7313,
+        0.9104
+      ],
+      "taxa_fonte_valida": [
+        0.1343,
+        0.3284
+      ],
+      "taxa_palavra_proibida": [
+        0.1343,
+        0.3433
+      ]
+    }
+  },
+  "finetuned": {
+    "modelo": "assistente-medico-ft",
+    "quantizacao": "Q4_K_M",
+    "n": 67,
+    "erros": 0,
+    "bleu": 5.32,
+    "f1_tokens": 0.2725,
+    "taxa_fonte": 0.6716,
+    "taxa_fonte_valida": 0.209,
+    "taxa_palavra_proibida": 0.0448,
+    "taxa_cortada_no_limite": 0.3284,
+    "ic95": {
+      "bleu": [
+        3.445,
+        7.951
+      ],
+      "f1_tokens": [
+        0.2264,
+        0.319
+      ],
+      "taxa_fonte": [
+        0.5672,
+        0.791
+      ],
+      "taxa_fonte_valida": [
+        0.1194,
+        0.3134
+      ],
+      "taxa_palavra_proibida": [
+        0.0,
+        0.1045
+      ]
+    }
+  },
+  "observacao": "base em Q4_K_M e fine-tuned em Q4_K_M: mesma quantização, a diferença vem do fine-tuning.",
+  "fonte_valida_definicao": "a última linha Fonte: contém o doc_id (ou a URL) do próprio exemplo de teste; sem contexto recuperado, o modelo só acerta se lembrar o identificador do treino",
+  "perplexidade": {
+    "n_exemplos_teste": 67,
+    "perplexidade_base": 8.732,
+    "perplexidade_finetuned": 4.356
+  }
+}

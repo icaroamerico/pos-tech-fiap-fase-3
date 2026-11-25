@@ -1,0 +1,180 @@
+id,paciente_id,tipo,status,data_solicitacao,data_resultado,valor,unidade,ref_min,ref_max,resultado_texto
+1,1,plaquetas,pendente,2026-11-05,,,/mm³,150000,450000,
+2,1,hemocultura,pendente,2026-11-16,,,,,,
+3,1,raio-X de tórax,pendente,2026-11-02,,,,,,
+4,2,gasometria arterial,realizado,2026-11-12,2026-11-13,,,,,sem alterações
+5,2,BNP,pendente,2026-11-15,,,pg/mL,0,100,
+6,2,troponina,realizado,2026-11-07,2026-11-09,0.66,ng/mL,0.0,0.04,
+7,3,hemocultura,realizado,2026-11-16,2026-11-16,,,,,sem alterações
+8,3,ureia,realizado,2026-11-04,2026-11-06,118,mg/dL,15,45,
+9,4,hematócrito,realizado,2026-11-12,2026-11-14,49,%,36.0,48.0,
+10,4,ureia,realizado,2026-10-29,2026-10-30,61,mg/dL,15,45,
+11,4,troponina,realizado,2026-11-04,2026-11-04,0.66,ng/mL,0.0,0.04,
+12,4,lactato,pendente,2026-11-01,,,mmol/L,0.5,2.0,
+13,5,ECG,realizado,2026-10-28,2026-10-30,,,,,alteração inespecífica
+14,5,potássio,realizado,2026-11-08,2026-11-08,3.89,mEq/L,3.5,5.0,
+15,5,raio-X de tórax,pendente,2026-11-18,,,,,,
+16,5,hemoglobina,realizado,2026-10-21,2026-10-23,10,g/dL,12.0,16.0,
+17,5,hemocultura,realizado,2026-11-13,2026-11-15,,,,,sem alterações
+18,6,leucócitos,realizado,2026-11-13,2026-11-14,12790,/mm³,4000,11000,
+19,6,raio-X de tórax,realizado,2026-10-19,2026-10-19,,,,,laudo anexado
+20,6,glicemia de jejum,realizado,2026-10-27,2026-10-27,245,mg/dL,70,99,
+21,6,hemocultura,realizado,2026-10-28,2026-10-30,,,,,alteração inespecífica
+22,6,ferritina,realizado,2026-11-02,2026-11-03,46,ng/mL,15,200,
+23,7,troponina,realizado,2026-11-10,2026-11-12,1.21,ng/mL,0.0,0.04,
+24,7,leucócitos,realizado,2026-10-26,2026-10-28,13736,/mm³,4000,11000,
+25,8,troponina,realizado,2026-11-05,2026-11-05,0.7,ng/mL,0.0,0.04,
+26,8,plaquetas,pendente,2026-10-20,,,/mm³,150000,450000,
+27,8,ureia,pendente,2026-10-24,,,mg/dL,15,45,
+28,8,creatinina,realizado,2026-11-01,2026-11-01,0.68,mg/dL,0.6,1.2,
+29,8,raio-X de tórax,realizado,2026-10-23,2026-10-23,,,,,sem alterações
+30,9,hematócrito,pendente,2026-11-08,,,%,36.0,48.0,
+31,9,tomografia de crânio,pendente,2026-10-31,,,,,,
+32,9,raio-X de tórax,realizado,2026-10-20,2026-10-22,,,,,sem alterações
+33,10,BNP,realizado,2026-11-02,2026-11-03,1684,pg/mL,0,100,
+34,10,hemocultura,pendente,2026-10-27,,,,,,
+35,11,ECG,realizado,2026-10-21,2026-10-21,,,,,sem alterações
+36,11,potássio,realizado,2026-11-13,2026-11-14,5.88,mEq/L,3.5,5.0,
+37,11,glicemia de jejum,realizado,2026-10-30,2026-11-01,198,mg/dL,70,99,
+38,12,potássio,realizado,2026-11-10,2026-11-10,5.54,mEq/L,3.5,5.0,
+39,12,hematócrito,realizado,2026-11-05,2026-11-07,25,%,36.0,48.0,
+40,12,hemoglobina,pendente,2026-10-21,,,g/dL,12.0,16.0,
+41,12,troponina,realizado,2026-11-14,2026-11-16,0.09,ng/mL,0.0,0.04,
+42,12,glicemia de jejum,realizado,2026-11-01,2026-11-01,172,mg/dL,70,99,
+43,13,raio-X de tórax,realizado,2026-11-11,2026-11-11,,,,,sem alterações
+44,13,BNP,realizado,2026-11-18,2026-11-18,1331,pg/mL,0,100,
+45,13,urina tipo 1,realizado,2026-10-20,2026-10-21,,,,,laudo anexado
+46,13,glicemia de jejum,realizado,2026-10-24,2026-10-24,129,mg/dL,70,99,
+47,14,hemocultura,realizado,2026-11-10,2026-11-10,,,,,alteração inespecífica
+48,14,creatinina,realizado,2026-11-02,2026-11-03,2.88,mg/dL,0.6,1.2,
+49,15,hemoglobina,realizado,2026-11-16,2026-11-18,17,g/dL,12.0,16.0,
+50,15,ECG,realizado,2026-10-28,2026-10-28,,,,,laudo anexado
+51,15,raio-X de tórax,realizado,2026-11-02,2026-11-03,,,,,laudo anexado
+52,15,hemocultura,realizado,2026-11-06,2026-11-08,,,,,alteração inespecífica
+53,15,creatinina,realizado,2026-11-12,2026-11-13,2.83,mg/dL,0.6,1.2,
+54,16,ECG,realizado,2026-10-23,2026-10-23,,,,,laudo anexado
+55,16,hemocultura,realizado,2026-10-24,2026-10-24,,,,,sem alterações
+56,16,urocultura,pendente,2026-11-11,,,,,,
+57,16,urina tipo 1,realizado,2026-10-30,2026-10-30,,,,,alteração inespecífica
+58,17,colesterol LDL,realizado,2026-11-01,2026-11-02,213,mg/dL,0,130,
+59,17,urina tipo 1,realizado,2026-11-03,2026-11-04,,,,,alteração inespecífica
+60,17,ECG,realizado,2026-10-23,2026-10-25,,,,,alteração inespecífica
+61,17,BNP,realizado,2026-11-02,2026-11-03,1136,pg/mL,0,100,
+62,18,BNP,pendente,2026-11-05,,,pg/mL,0,100,
+63,18,troponina,realizado,2026-10-25,2026-10-27,2.37,ng/mL,0.0,0.04,
+64,18,raio-X de tórax,pendente,2026-10-21,,,,,,
+65,18,colesterol LDL,realizado,2026-11-06,2026-11-07,61,mg/dL,0,130,
+66,18,hematócrito,realizado,2026-10-25,2026-10-26,48,%,36.0,48.0,
+67,19,tomografia de crânio,realizado,2026-10-22,2026-10-23,,,,,sem alterações
+68,19,hemocultura,pendente,2026-11-06,,,,,,
+69,19,hemoglobina,realizado,2026-11-04,2026-11-05,11,g/dL,12.0,16.0,
+70,19,leucócitos,realizado,2026-11-10,2026-11-11,7419,/mm³,4000,11000,
+71,19,urocultura,pendente,2026-11-18,,,,,,
+72,20,creatinina,pendente,2026-11-14,,,mg/dL,0.6,1.2,
+73,20,hemoglobina,realizado,2026-11-15,2026-11-17,17,g/dL,12.0,16.0,
+74,20,urina tipo 1,realizado,2026-11-10,2026-11-11,,,,,sem alterações
+75,21,plaquetas,realizado,2026-10-30,2026-10-30,406265,/mm³,150000,450000,
+76,21,gasometria arterial,realizado,2026-11-17,2026-11-18,,,,,laudo anexado
+77,21,sódio,realizado,2026-11-07,2026-11-07,139,mEq/L,135,145,
+78,22,leucócitos,pendente,2026-11-04,,,/mm³,4000,11000,
+79,22,potássio,realizado,2026-10-28,2026-10-29,4.04,mEq/L,3.5,5.0,
+80,22,colesterol LDL,realizado,2026-11-08,2026-11-08,143,mg/dL,0,130,
+81,23,ureia,realizado,2026-11-07,2026-11-08,82,mg/dL,15,45,
+82,23,lactato,realizado,2026-10-26,2026-10-28,2.39,mmol/L,0.5,2.0,
+83,23,gasometria arterial,realizado,2026-11-10,2026-11-11,,,,,alteração inespecífica
+84,23,sódio,pendente,2026-10-26,,,mEq/L,135,145,
+85,24,sódio,pendente,2026-11-18,,,mEq/L,135,145,
+86,24,ureia,realizado,2026-11-14,2026-11-15,16,mg/dL,15,45,
+87,24,PCR,pendente,2026-11-09,,,mg/L,0.0,5.0,
+88,25,lactato,pendente,2026-10-29,,,mmol/L,0.5,2.0,
+89,25,ferritina,realizado,2026-11-14,2026-11-14,285,ng/mL,15,200,
+90,26,urocultura,realizado,2026-11-13,2026-11-13,,,,,sem alterações
+91,26,creatinina,realizado,2026-11-13,2026-11-13,1.93,mg/dL,0.6,1.2,
+92,26,potássio,realizado,2026-11-03,2026-11-04,2.92,mEq/L,3.5,5.0,
+93,27,gasometria arterial,realizado,2026-11-04,2026-11-04,,,,,laudo anexado
+94,27,lactato,pendente,2026-11-05,,,mmol/L,0.5,2.0,
+95,27,potássio,realizado,2026-10-30,2026-10-31,2.9,mEq/L,3.5,5.0,
+96,27,ECG,pendente,2026-10-28,,,,,,
+97,28,potássio,realizado,2026-11-16,2026-11-17,4.09,mEq/L,3.5,5.0,
+98,28,hemoglobina glicada,realizado,2026-10-28,2026-10-28,10.5,%,4.0,5.6,
+99,28,tomografia de crânio,realizado,2026-10-27,2026-10-28,,,,,alteração inespecífica
+100,28,BNP,realizado,2026-11-06,2026-11-08,85,pg/mL,0,100,
+101,28,urocultura,pendente,2026-11-10,,,,,,
+102,29,potássio,realizado,2026-11-04,2026-11-06,4.59,mEq/L,3.5,5.0,
+103,29,raio-X de tórax,pendente,2026-10-29,,,,,,
+104,29,glicemia de jejum,realizado,2026-11-11,2026-11-13,101,mg/dL,70,99,
+105,30,ureia,pendente,2026-10-30,,,mg/dL,15,45,
+106,30,colesterol LDL,realizado,2026-10-21,2026-10-21,207,mg/dL,0,130,
+107,30,raio-X de tórax,realizado,2026-10-24,2026-10-25,,,,,alteração inespecífica
+108,30,glicemia de jejum,realizado,2026-11-02,2026-11-03,273,mg/dL,70,99,
+109,30,lactato,realizado,2026-11-09,2026-11-11,3.73,mmol/L,0.5,2.0,
+110,31,ferritina,realizado,2026-10-31,2026-11-01,305,ng/mL,15,200,
+111,31,hematócrito,realizado,2026-11-04,2026-11-04,39,%,36.0,48.0,
+112,31,glicemia de jejum,realizado,2026-10-26,2026-10-26,167,mg/dL,70,99,
+113,32,ureia,realizado,2026-11-09,2026-11-09,107,mg/dL,15,45,
+114,32,urocultura,realizado,2026-11-15,2026-11-17,,,,,laudo anexado
+115,33,PCR,realizado,2026-10-31,2026-11-02,142.76,mg/L,0.0,5.0,
+116,33,BNP,pendente,2026-11-16,,,pg/mL,0,100,
+117,33,glicemia de jejum,realizado,2026-11-06,2026-11-08,238,mg/dL,70,99,
+118,33,ureia,realizado,2026-10-31,2026-10-31,40,mg/dL,15,45,
+119,34,lactato,pendente,2026-10-31,,,mmol/L,0.5,2.0,
+120,34,ferritina,realizado,2026-11-09,2026-11-11,106,ng/mL,15,200,
+121,34,plaquetas,realizado,2026-10-28,2026-10-29,166261,/mm³,150000,450000,
+122,35,hemocultura,realizado,2026-10-29,2026-10-29,,,,,alteração inespecífica
+123,35,glicemia de jejum,realizado,2026-11-17,2026-11-19,155,mg/dL,70,99,
+124,35,urocultura,pendente,2026-10-20,,,,,,
+125,35,plaquetas,realizado,2026-10-26,2026-10-27,120794,/mm³,150000,450000,
+126,36,hemocultura,realizado,2026-10-24,2026-10-25,,,,,sem alterações
+127,36,lactato,realizado,2026-11-15,2026-11-16,2.59,mmol/L,0.5,2.0,
+128,36,raio-X de tórax,realizado,2026-11-10,2026-11-12,,,,,alteração inespecífica
+129,37,hematócrito,pendente,2026-11-11,,,%,36.0,48.0,
+130,37,sódio,realizado,2026-11-14,2026-11-15,137,mEq/L,135,145,
+131,37,ferritina,realizado,2026-10-26,2026-10-28,331,ng/mL,15,200,
+132,38,creatinina,realizado,2026-10-29,2026-10-31,2.59,mg/dL,0.6,1.2,
+133,38,plaquetas,pendente,2026-10-24,,,/mm³,150000,450000,
+134,38,colesterol LDL,realizado,2026-11-14,2026-11-16,95,mg/dL,0,130,
+135,38,leucócitos,realizado,2026-11-01,2026-11-01,13934,/mm³,4000,11000,
+136,39,ureia,pendente,2026-11-17,,,mg/dL,15,45,
+137,39,tomografia de crânio,pendente,2026-11-05,,,,,,
+138,39,troponina,realizado,2026-10-26,2026-10-26,1.19,ng/mL,0.0,0.04,
+139,39,hemoglobina,realizado,2026-11-02,2026-11-04,8,g/dL,12.0,16.0,
+140,40,troponina,pendente,2026-11-14,,,ng/mL,0.0,0.04,
+141,40,urina tipo 1,realizado,2026-10-29,2026-10-31,,,,,laudo anexado
+142,41,colesterol LDL,realizado,2026-11-08,2026-11-10,103,mg/dL,0,130,
+143,41,lactato,realizado,2026-10-28,2026-10-29,0.96,mmol/L,0.5,2.0,
+144,41,BNP,realizado,2026-11-16,2026-11-17,192,pg/mL,0,100,
+145,41,plaquetas,realizado,2026-10-24,2026-10-24,295931,/mm³,150000,450000,
+146,42,potássio,pendente,2026-11-05,,,mEq/L,3.5,5.0,
+147,42,tomografia de crânio,realizado,2026-10-25,2026-10-27,,,,,laudo anexado
+148,43,hemoglobina,realizado,2026-11-16,2026-11-16,15,g/dL,12.0,16.0,
+149,43,hemoglobina glicada,realizado,2026-11-16,2026-11-18,8.21,%,4.0,5.6,
+150,43,glicemia de jejum,realizado,2026-11-04,2026-11-05,101,mg/dL,70,99,
+151,43,tomografia de crânio,realizado,2026-11-08,2026-11-10,,,,,laudo anexado
+152,44,ECG,realizado,2026-11-09,2026-11-11,,,,,laudo anexado
+153,44,plaquetas,realizado,2026-11-02,2026-11-04,181873,/mm³,150000,450000,
+154,44,PCR,pendente,2026-10-30,,,mg/L,0.0,5.0,
+155,45,ferritina,pendente,2026-11-06,,,ng/mL,15,200,
+156,45,BNP,realizado,2026-11-11,2026-11-13,1015,pg/mL,0,100,
+157,46,troponina,realizado,2026-10-30,2026-10-31,2.08,ng/mL,0.0,0.04,
+158,46,hemoglobina glicada,realizado,2026-11-16,2026-11-17,10.41,%,4.0,5.6,
+159,47,ECG,realizado,2026-11-07,2026-11-08,,,,,laudo anexado
+160,47,creatinina,realizado,2026-10-29,2026-10-29,1.33,mg/dL,0.6,1.2,
+161,48,leucócitos,realizado,2026-10-31,2026-10-31,9363,/mm³,4000,11000,
+162,48,ferritina,pendente,2026-11-04,,,ng/mL,15,200,
+163,48,colesterol LDL,realizado,2026-11-17,2026-11-18,201,mg/dL,0,130,
+164,48,urocultura,pendente,2026-10-22,,,,,,
+165,48,sódio,realizado,2026-11-16,2026-11-18,141,mEq/L,135,145,
+166,49,sódio,realizado,2026-11-17,2026-11-19,142,mEq/L,135,145,
+167,49,lactato,pendente,2026-11-15,,,mmol/L,0.5,2.0,
+168,49,BNP,realizado,2026-11-06,2026-11-07,469,pg/mL,0,100,
+169,49,troponina,realizado,2026-10-19,2026-10-21,2.18,ng/mL,0.0,0.04,
+170,50,sódio,realizado,2026-11-03,2026-11-03,131,mEq/L,135,145,
+171,50,hemoglobina glicada,pendente,2026-11-16,,,%,4.0,5.6,
+172,50,creatinina,realizado,2026-10-24,2026-10-24,2.28,mg/dL,0.6,1.2,
+173,50,troponina,realizado,2026-10-26,2026-10-28,0.09,ng/mL,0.0,0.04,
+174,2,troponina,pendente,2026-11-08,,,ng/mL,0.0,0.04,
+175,3,potássio,realizado,2026-11-17,2026-11-19,7.51,mEq/L,3.5,5.0,
+176,3,creatinina,realizado,2026-11-17,2026-11-18,1.76,mg/dL,0.6,1.2,
+177,12,hemocultura,pendente,2026-11-12,,,,,,
+178,12,lactato,realizado,2026-11-18,2026-11-20,3.05,mmol/L,0.5,2.0,
+179,12,leucócitos,realizado,2026-11-18,2026-11-18,15806,/mm³,4000,11000,

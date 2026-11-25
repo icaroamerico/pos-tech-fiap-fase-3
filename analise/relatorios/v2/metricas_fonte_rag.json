@@ -1,0 +1,91 @@
+{
+  "execucao": "v2",
+  "opcoes": {
+    "temperature": 0.2,
+    "num_predict": 1024,
+    "repeat_penalty": 1.15,
+    "repeat_last_n": 128
+  },
+  "perguntas": 36,
+  "com_contexto": 27,
+  "sem_contexto_fallback": 9,
+  "esperado_no_contexto": 21,
+  "base": {
+    "modelo": "llama3.2:3b",
+    "quantizacao": "Q4_K_M",
+    "n": 27,
+    "erros": 0,
+    "tem_linha_fonte": 0.963,
+    "fonte_no_contexto": 0.9259,
+    "fonte_esperada": 0.7037,
+    "fonte_inventada": 0.0,
+    "cortada_no_limite": 0.0,
+    "ic95": {
+      "tem_linha_fonte": [
+        0.8889,
+        1.0
+      ],
+      "fonte_no_contexto": [
+        0.8148,
+        1.0
+      ],
+      "fonte_esperada": [
+        0.5185,
+        0.8519
+      ],
+      "fonte_inventada": [
+        0.0,
+        0.0
+      ],
+      "cortada_no_limite": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "finetuned": {
+    "modelo": "assistente-medico-ft",
+    "quantizacao": "Q4_K_M",
+    "n": 27,
+    "erros": 0,
+    "tem_linha_fonte": 1.0,
+    "fonte_no_contexto": 1.0,
+    "fonte_esperada": 0.7778,
+    "fonte_inventada": 0.0,
+    "cortada_no_limite": 0.0,
+    "ic95": {
+      "tem_linha_fonte": [
+        1.0,
+        1.0
+      ],
+      "fonte_no_contexto": [
+        1.0,
+        1.0
+      ],
+      "fonte_esperada": [
+        0.6296,
+        0.9259
+      ],
+      "fonte_inventada": [
+        0.0,
+        0.0
+      ],
+      "cortada_no_limite": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "definicoes": {
+    "tem_linha_fonte": "a resposta tem a linha Fonte:",
+    "fonte_no_contexto": "cita ao menos uma fonte e todas estão entre os doc_id do contexto recebido",
+    "fonte_esperada": "cita o protocolo esperado da pergunta",
+    "fonte_inventada": "cita um identificador que não está no contexto (o G7 marcaria G7_fonte_alucinada)",
+    "esperado_no_contexto": "perguntas com contexto em que o protocolo esperado chegou ao modelo: é o teto da taxa fonte_esperada"
+  },
+  "limitacoes": [
+    "36 perguntas (2 por protocolo), escritas pelo autor do projeto e sem revisão médica",
+    "o filtro de relevância usa LLM; os contextos foram montados uma vez e reaproveitados nos dois modelos",
+    "a citação é medida no texto do modelo, antes do G7; no assistente o G7 troca a linha de fonte pelas fontes do estado"
+  ]
+}

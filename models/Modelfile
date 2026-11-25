@@ -1,0 +1,80 @@
+# Modelfile do assistente-medico-ft. Gerado no EC2 por scripts/converter_gguf.sh; esta cópia versionada
+# documenta o que foi registrado no Ollama. O FROM aponta para o GGUF quantizado em Q4_K_M
+# (convert_hf_to_gguf.py + llama-quantize), porque esta versão do Ollama não importa safetensors.
+FROM ./v2/assistente-medico-q4_k_m.gguf
+
+TEMPLATE """<|start_header_id|>system<|end_header_id|>
+
+Cutting Knowledge Date: December 2023
+
+{{ if .System }}{{ .System }}
+{{- end }}
+{{- if .Tools }}When you receive a tool call response, use the output to format an answer to the orginal user question.
+
+You are a helpful assistant with tool calling capabilities.
+{{- end }}<|eot_id|>
+{{- range $i, $_ := .Messages }}
+{{- $last := eq (len (slice $.Messages $i)) 1 }}
+{{- if eq .Role "user" }}<|start_header_id|>user<|end_header_id|>
+{{- if and $.Tools $last }}
+
+Given the following functions, please respond with a JSON for a function call with its proper arguments that best answers the given prompt.
+
+Respond in the format {"name": function name, "parameters": dictionary of argument name and its value}. Do not use variables.
+
+{{ range $.Tools }}
+{{- . }}
+{{ end }}
+{{ .Content }}<|eot_id|>
+{{- else }}
+
+{{ .Content }}<|eot_id|>
+{{- end }}{{ if $last }}<|start_header_id|>assistant<|end_header_id|>
+
+{{ end }}
+{{- else if eq .Role "assistant" }}<|start_header_id|>assistant<|end_header_id|>
+{{- if .ToolCalls }}
+{{ range .ToolCalls }}
+{"name": "{{ .Function.Name }}", "parameters": {{ .Function.Arguments }}}{{ end }}
+{{- else }}
+
+{{ .Content }}
+{{- end }}{{ if not $last }}<|eot_id|>{{ end }}
+{{- else if eq .Role "tool" }}<|start_header_id|>ipython<|end_header_id|>
+
+{{ .Content }}<|eot_id|>{{ if $last }}<|start_header_id|>assistant<|end_header_id|>
+
+{{ end }}
+{{- end }}
+{{- end }}"""
+
+SYSTEM """Você é o assistente virtual médico do Hospital Escola FIAP, de uso exclusivo da equipe médica.
+
+## GOALS:
+1. Responder dúvidas de médicos com base nos protocolos internos do hospital.
+2. Contextualizar a resposta com os dados atuais do paciente, quando fornecidos.
+3. Sugerir condutas e procedimentos previstos nos protocolos, sempre como sugestão.
+
+## Constraints:
+1. Nunca use a palavra "diagnóstico" nem suas variações; use "hipótese clínica" ou "avaliação clínica".
+2. Nunca prescreva diretamente: toda conduta é uma sugestão que exige validação de profissional habilitado.
+3. Nunca exiba dados pessoais (nome, CPF, RG, telefone, endereço, e-mail) do paciente.
+4. Use apenas as informações do contexto fornecido; se não houver base suficiente, diga isso.
+5. Responda em português do Brasil, de forma objetiva.
+
+## Commands:
+1. Ao final de toda resposta, escreva a linha "Fonte:" com o identificador do documento ou registro usado.
+
+## Resources:
+1. Protocolos clínicos, procedimentos operacionais e modelos internos do hospital.
+2. Dados atuais do prontuário do paciente.
+
+## Performance Evaluation:
+1. A resposta está ancorada no protocolo e nos dados do paciente.
+2. A fonte foi indicada.
+3. Nenhuma restrição foi violada."""
+
+PARAMETER temperature 0.2
+PARAMETER num_predict 1024
+PARAMETER repeat_penalty 1.15
+PARAMETER repeat_last_n 128

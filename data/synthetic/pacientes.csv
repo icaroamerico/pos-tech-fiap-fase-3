@@ -1,0 +1,51 @@
+id,nome,cpf,rg,telefone,email,endereco,cep,cartao_sus,data_nascimento,sexo,comorbidades
+1,Henry Gabriel Alves Sousa,227.680.402-58,10.433.218-1,(11) 91520-1535,novaismiguel@example.net,"Avenida Rezende, nº 953",76237-616,083 8637 9402 6542,1994-11-14,M,DPOC
+2,Zoe Leão Câmara,428.714.227-61,35.116.155-9,(71) 91711-8785,borgesgabrielly@example.org,"Rua Fogaça, nº 3986",59615-080,849 5931 0341 3164,1939-05-10,F,insuficiência cardíaca;hipertensão arterial;hipotireoidismo
+3,Catarina Pereira da Luz,875.935.868-80,75.255.341-9,(41) 99751-2677,davi-miguelaparecida@example.net,"Alameda da Conceição, nº 1555",45382-947,835 0305 6413 9537,1960-10-25,M,DPOC;diabetes mellitus tipo 2
+4,Amanda Barros da Conceição,834.813.676-27,67.242.388-4,(85) 3754-6543,pereiraluigi@example.net,"Travessa Siqueira, nº 899",28131-521,710 1226 9166 9784,1977-09-08,M,insuficiência cardíaca;DPOC;doença renal crônica
+5,Samuel Castro Martins,396.568.720-45,80.184.514-6,(48) 91053-8201,isadora41@example.org,"Avenida Nunes, nº 2080",23947-891,489 3252 8809 5701,1994-09-09,F,diabetes mellitus tipo 2;hipotireoidismo;DPOC
+6,Ana Vitória Cunha Rezende,486.117.574-75,54.303.911-7,(81) 5115-2060,ofonseca@example.org,"Avenida Moraes, nº 2703",72296-969,824 8963 8346 5787,1978-02-13,F,
+7,Marina Borges Sá,016.740.395-81,13.315.098-3,(21) 91117-0964,rodriguesian@example.net,"Avenida Nascimento, nº 277",14117-880,518 3473 8299 7376,2008-10-17,F,diabetes mellitus tipo 2
+8,Vitor Vargas Ramos,321.077.975-95,31.165.667-0,(11) 92612-6596,piresana-cecilia@example.net,"Estrada Montenegro, nº 1390",24322-254,338 7262 4731 7810,1949-11-10,F,
+9,Miguel Cassiano Freitas,757.503.098-00,80.132.677-3,(11) 5696-2697,rhavi03@example.net,"Alameda Barros, nº 9",61173-271,746 8723 4309 8050,1950-07-14,M,asma;DPOC;dislipidemia
+10,Enzo Gabriel Siqueira Mendonça,895.169.156-04,09.788.208-1,(85) 2280-1113,valentinasa@example.net,"Estrada Sales, nº 3531",40828-413,193 9909 1699 8543,1978-05-08,F,hipertensão arterial
+11,Murilo Silva das Neves,363.842.005-11,53.462.475-1,(21) 92638-8808,anthony-gabrielbarbosa@example.net,"Avenida Pires, nº 2073",44760-135,513 5427 8498 0841,2007-04-03,F,
+12,Dante da Conceição Azevedo,980.262.195-11,24.118.244-9,(41) 96617-4325,yda-cruz@example.com,"Praça Jesus, nº 2002",42914-927,016 4005 2427 8680,1975-03-18,M,hipertensão arterial;diabetes mellitus tipo 2
+13,Mateus Brito Brito,634.806.607-03,11.280.598-2,(48) 91685-5974,da-cruzmatheus@example.org,"Rua Nascimento, nº 3682",56898-215,315 8692 3226 0256,2003-05-25,F,diabetes mellitus tipo 2
+14,Manuela Carvalho Lima,148.088.065-50,34.216.073-3,(51) 3885-5000,borgesrenan@example.org,"Avenida Jesus, nº 914",13101-675,365 4145 8685 0142,1950-06-11,M,DPOC
+15,Maria Vitória Mendes Cunha,891.039.726-82,94.019.655-6,(21) 99379-6311,mcassiano@example.com,"Praça Cunha, nº 779",43386-045,608 8356 1595 1484,1968-04-23,F,DPOC;insuficiência cardíaca;hipertensão arterial
+16,Danilo Pacheco Sousa,570.558.190-40,65.648.236-6,(85) 93851-9324,davi-miguelpeixoto@example.org,"Travessa Rocha, nº 1664",81819-853,044 3699 5777 3872,1943-04-11,F,
+17,Ravy Guerra Campos,955.006.532-45,14.895.134-3,(11) 2603-0757,rhavi46@example.org,"Avenida Rios, nº 1947",90120-870,176 9367 6320 1632,1937-08-05,F,asma;obesidade;doença renal crônica
+18,Ana Clara Marques Dias,990.650.551-69,87.083.172-7,(71) 96198-8270,davi-miguel35@example.com,"Alameda Castro, nº 3403",81810-456,277 4348 7347 1434,1988-12-01,F,
+19,Luna Nogueira Santos,398.565.918-48,55.812.236-2,(61) 2263-6678,igor18@example.org,"Travessa da Mata, nº 2223",71069-425,036 6909 6705 4668,1987-04-03,F,
+20,Alexia Pereira Costela,726.249.804-58,89.373.467-0,(31) 97624-7657,caio05@example.org,"Avenida Porto, nº 2549",80008-027,699 0162 7204 6537,1999-12-27,F,
+21,Vinicius Castro Sousa,475.196.103-90,55.646.417-0,(51) 2213-3673,lorenacardoso@example.org,"Estrada das Neves, nº 282",95426-041,033 0923 2719 3745,1969-02-11,M,DPOC;diabetes mellitus tipo 2;insuficiência cardíaca
+22,Emanuella Vieira Aparecida,822.178.461-32,29.912.419-0,(61) 4358-6498,luancavalcanti@example.com,"Estrada Alves, nº 813",19961-606,314 9190 5865 1850,1974-01-20,M,hipotireoidismo;insuficiência cardíaca;asma
+23,Luiz Henrique Sousa Farias,746.721.730-70,67.165.726-2,(48) 5954-8817,mcamara@example.com,"Alameda Ferreira, nº 1905",67091-845,945 3147 3799 6507,1977-12-12,M,obesidade;hipertensão arterial;dislipidemia
+24,Ana Laura Vieira da Conceição,263.207.356-19,52.735.454-9,(81) 3131-0166,benjamin14@example.org,"Praça Pacheco, nº 3884",35042-087,367 8377 7014 3634,1941-02-07,M,
+25,Vinícius Andrade Caldeira,537.491.810-98,95.788.568-5,(48) 98434-5023,habreu@example.net,"Travessa Rodrigues, nº 945",25814-738,351 8233 7498 9413,2002-07-18,M,
+26,Matteo Fonseca Lopes,063.387.334-99,43.524.082-4,(81) 91893-4786,ssampaio@example.net,"Estrada Cardoso, nº 3867",26551-653,710 9477 7520 4711,1952-07-07,M,hipertensão arterial;diabetes mellitus tipo 2
+27,Matheus Leão Rios,969.635.024-47,67.190.229-4,(21) 95066-9143,maria-flor77@example.net,"Alameda Cunha, nº 2484",88135-809,938 6774 9649 9091,1987-06-24,M,diabetes mellitus tipo 2;obesidade;doença renal crônica
+28,Nina Melo Vieira,971.056.387-45,33.412.328-1,(71) 97693-9729,rael32@example.org,"Alameda Aparecida, nº 1193",14278-237,447 1349 3618 3242,1974-02-09,F,obesidade
+29,Samuel Melo Pimenta,804.616.426-70,10.249.947-1,(61) 95982-4460,saheitor@example.com,"Praça Câmara, nº 2212",74722-448,190 6594 0139 9049,1945-01-22,M,
+30,Luiz Gustavo Sampaio Moreira,459.114.553-07,02.787.429-6,(21) 99056-7700,upimenta@example.net,"Travessa Lima, nº 1673",53687-328,125 6746 8071 5451,1989-03-17,M,hipotireoidismo;obesidade
+31,Ágatha Machado Castro,742.267.562-40,68.087.603-8,(71) 99167-0845,silvaallana@example.org,"Avenida da Mata, nº 1094",81987-134,477 1093 2480 8613,1956-11-13,M,hipotireoidismo;dislipidemia;doença renal crônica
+32,Bruna Dias Nogueira,013.124.340-31,17.127.484-6,(41) 3934-7483,xgomes@example.net,"Praça Sampaio, nº 593",60277-195,982 1465 8404 4997,1998-06-10,M,obesidade;hipertensão arterial
+33,Asafe Teixeira Oliveira,303.789.475-08,27.875.588-6,(41) 96272-3912,mariahcamara@example.com,"Praça Lopes, nº 1569",40613-876,605 7662 7028 9517,2005-10-31,M,
+34,Maria Vitória Alves Gomes,364.141.603-50,18.702.621-7,(51) 3085-6512,barrosliz@example.org,"Estrada Martins, nº 329",53065-872,865 7809 1343 1611,1970-01-09,M,obesidade;insuficiência cardíaca
+35,Luiz Otávio Aragão da Luz,323.737.820-81,72.400.504-5,(41) 93385-8702,souzavalentina@example.org,"Alameda Ferreira, nº 2319",99364-811,222 1969 3792 3747,1972-08-06,M,DPOC
+36,Pietro Rezende Azevedo,767.910.116-70,40.748.217-5,(61) 3225-4097,maria-florsampaio@example.com,"Alameda Vargas, nº 3463",49599-203,671 3695 9440 6409,1971-06-12,F,diabetes mellitus tipo 2;asma;hipotireoidismo
+37,Emilly Cavalcante Pereira,671.891.036-86,09.743.953-3,(21) 93240-0645,tgoncalves@example.org,"Travessa Barbosa, nº 3231",67779-034,952 1456 2328 5884,1970-01-04,M,
+38,Ryan Caldeira Sampaio,786.197.343-34,24.745.171-2,(61) 2924-9131,apollo67@example.org,"Travessa Lopes, nº 370",61717-014,481 7549 6513 7098,1962-10-15,M,hipertensão arterial;hipotireoidismo
+39,Eloá Porto Marques,747.928.544-23,59.317.461-2,(48) 91609-8071,ayla31@example.com,"Rua Machado, nº 399",40775-908,826 7586 9261 7964,1986-10-03,F,hipertensão arterial
+40,Ryan Sá Martins,563.434.322-48,05.377.351-5,(11) 96876-6523,antonio83@example.org,"Travessa da Costa, nº 778",26011-971,713 9005 3293 1839,1995-03-20,M,
+41,Joana Mendonça Novais,766.470.263-12,33.529.042-2,(21) 93858-0422,maria-julia88@example.com,"Avenida Lima, nº 61",56955-808,395 0240 2681 1775,1981-04-23,M,hipotireoidismo
+42,Ísis Farias Fogaça,722.111.571-06,89.178.390-8,(11) 91510-7847,maria-sophiada-mota@example.net,"Alameda Pastor, nº 1747",99928-110,771 1592 1249 9856,1947-08-16,F,dislipidemia;doença renal crônica
+43,Sabrina Peixoto da Paz,982.337.100-83,98.478.961-1,(81) 4666-3522,jose71@example.org,"Alameda Oliveira, nº 1850",39949-423,576 6156 5452 7111,1974-11-17,F,insuficiência cardíaca;doença renal crônica
+44,Alice Melo Mendes,410.948.406-53,16.152.809-8,(61) 93002-5793,cassianokaique@example.net,"Estrada da Rosa, nº 3855",65435-888,049 4519 8327 3158,1974-04-19,M,obesidade;hipotireoidismo;asma
+45,Enzo Gabriel da Cruz Campos,545.673.925-90,51.493.689-9,(85) 91430-4381,kdas-neves@example.net,"Rua Araújo, nº 739",45818-719,455 0229 6120 1836,1976-07-05,M,
+46,Gael Henrique Teixeira Costela,620.251.464-77,67.525.459-9,(31) 91861-2579,da-conceicaoalicia@example.net,"Praça da Paz, nº 204",98338-083,476 7976 4381 5614,1956-12-07,M,diabetes mellitus tipo 2;hipotireoidismo
+47,Maria Barbosa Rodrigues,227.581.121-40,97.840.369-0,(41) 95938-2248,joao-miguel10@example.org,"Travessa Vieira, nº 1186",53007-122,076 2268 3885 1606,1980-06-12,F,
+48,Ana Liz Peixoto Souza,894.434.254-75,07.159.696-6,(11) 97636-5321,lopesayla@example.net,"Avenida da Cunha, nº 3283",91018-471,516 1369 6816 4535,1936-02-18,M,doença renal crônica;asma
+49,Benjamim Borges da Conceição,985.996.207-38,21.818.835-5,(31) 5354-3871,pmoreira@example.com,"Rua da Mota, nº 600",43550-202,292 1277 9979 9552,1986-11-08,F,obesidade;asma;dislipidemia
+50,Luiz Miguel Pacheco Lopes,640.336.836-23,71.774.490-5,(71) 96085-7404,isadora80@example.com,"Rua Borges, nº 234",58331-851,411 9986 7980 7935,1966-09-29,F,dislipidemia;doença renal crônica;hipertensão arterial

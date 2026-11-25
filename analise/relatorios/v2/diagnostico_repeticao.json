@@ -1,0 +1,454 @@
+{
+  "execucao": "v2",
+  "modelo": "assistente-medico-ft",
+  "perguntas_cortadas_no_ab": 22,
+  "perguntas_testadas": 22,
+  "configuracoes": {
+    "controle": {
+      "temperature": 0.2,
+      "num_predict": 1024,
+      "seed": 42
+    },
+    "penalidade": {
+      "temperature": 0.2,
+      "num_predict": 1024,
+      "seed": 42,
+      "repeat_penalty": 1.15,
+      "repeat_last_n": 128
+    }
+  },
+  "resumo": {
+    "controle": {
+      "cortadas_no_limite": 15,
+      "com_fonte": 7
+    },
+    "penalidade": {
+      "cortadas_no_limite": 0,
+      "com_fonte": 22
+    }
+  },
+  "limitacoes": [
+    "só as perguntas cortadas no A/B foram testadas; o efeito da penalidade nas respostas que terminaram normalmente não foi medido",
+    "não dá para separar o efeito da quantização Q4_K_M: o GGUF f16 foi apagado depois da conversão"
+  ],
+  "casos": [
+    {
+      "id": "REC-011-qa2",
+      "tipo": "documento",
+      "com_contexto": true,
+      "controle": {
+        "done_reason": "length",
+        "tokens_saida": 1024,
+        "tem_fonte": false,
+        "maior_repeticao_trigrama": 49,
+        "inicio": "Se houver febre persistente, dor renal, sangramento urinário, febre alta, dor abdominal, febre persistente, dor renal, sangramento urinário, febre alta, dor abdominal, febre persistente, dor renal, sa"
+      },
+      "penalidade": {
+        "done_reason": "stop",
+        "tokens_saida": 38,
+        "tem_fonte": true,
+        "maior_repeticao_trigrama": 1,
+        "inicio": "Se houver febre persistente acima de 38°C por mais de 48 horas, dor abdominal severa ou sangramento urinário.\nFonte: REC-011"
+      }
+    },
+    {
+      "id": "PROT-CARD-002-qa2",
+      "tipo": "documento",
+      "com_contexto": false,
+      "controle": {
+        "done_reason": "stop",
+        "tokens_saida": 124,
+        "tem_fonte": true,
+        "maior_repeticao_trigrama": 2,
+        "inicio": "A confirmação do diagnóstico de HAS é feita por exame de sangue que mostra elevação do nível de anticorpo anti-CCP, que é um anticorpo que ataca o tecido conjuntivo. O exame de sangue também pode most"
+      },
+      "penalidade": {
+        "done_reason": "stop",
+        "tokens_saida": 136,
+        "tem_fonte": true,
+        "maior_repeticao_trigrama": 1,
+        "inicio": "A confirmação da HAS geralmente envolve exames de sangue que mostram elevação dos níveis de anticorpos anti-SSA (antibodies antinucleares) ou anti-SSB, além de outros sinais de inflamação no sangue, c"
+      }
+    },
+    {
+      "id": "PROT-INFE-003-qa8",
+      "tipo": "documento",
+      "com_contexto": true,
+      "controle": {
+        "done_reason": "stop",
+        "tokens_saida": 30,
+        "tem_fonte": true,
+        "maior_repeticao_trigrama": 1,
+        "inicio": "Penicilamina, amoxicilina, cefalexina e cefotaxima.\nFonte: PROT-INFE-003"
+      },
+      "penalidade": {
+        "done_reason": "stop",
+        "tokens_saida": 29,
+        "tem_fonte": true,
+        "maior_repeticao_trigrama": 1,
+        "inicio": "Penicilamina, amoxiciclina, claritromicina e azitromicina.\nFonte: PROT-INFE-003"
+      }
+    },
+    {
+      "id": "PROT-NEFR-001-qa2",
+      "tipo": "documento",
+      "com_contexto": false,
+      "controle": {
+        "done_reason": "length",
+        "tokens_saida": 1024,
+        "tem_fonte": false,
+        "maior_repeticao_trigrama": 63,
+        "inicio": "Lesão renal aguda pode ser causada por lesão vascular, infecção, lesão traumática, lesão química, lesão tóxica, lesão devido a medicamentos, lesão devido a substâncias tóxicas, lesão devido a doença r"
+      },
+      "penalidade": {
+        "done_reason": "stop",
+        "tokens_saida": 108,
+        "tem_fonte": true,
+        "maior_repeticao_trigrama": 2,
+        "inicio": "Lesões renais agudas podem resultar de lesões vasculares, infecções bacterianas (nefritis) ou inflamação reumática. Lesões renais agudas também podem ocorrer como resultado de lesões da medula espinha"
+      }
+    },
+    {
+      "id": "LAUDO-018-qa2",
+      "tipo": "documento",
+      "com_contexto": false,
+      "controle": {
+        "done_reason": "stop",
+        "tokens_saida": 95,
+        "tem_fonte": true,
+        "maior_repeticao_trigrama": 2,
+        "inicio": "O padrão restritivo é caracterizado por ausência de resposta clínica a tratamento, progressão da doença, recorrência ou recaída, e/ou necessidade de dose aumentada ou de ajuste do tratamento. O padrão"
+      },
+      "penalidade": {
+        "done_reason": "stop",
+        "tokens_saida": 91,
+        "tem_fonte": true,
+        "maior_repeticao_trigrama": 1,
+        "inicio": "O padrão restritivo é caracterizado por ausência de sinais vitais adequados (frequência cardíaca < 60 ou > 120 bpm, pressão arterial < 90/60 mmHg) em mais de 15 minutos após a instalação da terapia me"
+      }
+    },
+    {
+      "id": "PROT-INFE-003-qa2",
+      "tipo": "documento",
+      "com_contexto": false,
+      "controle": {
+        "done_reason": "stop",
+        "tokens_saida": 129,
+        "tem_fonte": true,
+        "maior_repeticao_trigrama": 2,
+        "inicio": "Sintomas cardinais da RSA incluem dor no peito, falta de ar, fadiga e fraqueza, e, em casos graves, insuficiência cardíaca. O peito pode estar apertado ou doer, e a falta de ar pode ser leve ou severa"
+      },
+      "penalidade": {
+        "done_reason": "stop",
+        "tokens_saida": 45,
+        "tem_fonte": true,
+        "maior_repeticao_trigrama": 1,
+        "inicio": "Sintomas respiratórios (tosse, tosse seca, dificuldade para respirar), febre alta, dor de cabeça, dor muscular e cansaço.\nFonte: REC-003"
+      }
+    },
+    {
+      "id": "PROT-INFE-003-qa9",
+      "tipo": "documento",
+      "com_contexto": false,
+      "controle": {
+        "done_reason": "stop",
+        "tokens_saida": 62,
+        "tem_fonte": true,
+        "maior_repeticao_trigrama": 1,
+        "inicio": "Exames de imagem não essenciais, como ultrassonografias abdominais, tomografia computadorizada ou ressonância magnética, a menos que haja sintomas ou sinais clínicos que justifiquem o exame.\nFonte: PR"
+      },
+      "penalidade": {
+        "done_reason": "stop",
+        "tokens_saida": 94,
+        "tem_fonte": true,
+        "maior_repeticao_trigrama": 1,
+        "inicio": "Exames de imagem (ECG, ultrassonografia, tomografia computadorizada) sem indicação clínica específica ou com resultado normal; exame de sangue completo sem sintomas de infecção ou lesão aguda; exame d"
+      }
+    },
+    {
+      "id": "medquad-5-0000080-1",
+      "tipo": "medquad",
+      "com_contexto": false,
+      "controle": {
+        "done_reason": "length",
+        "tokens_saida": 1024,
+        "tem_fonte": false,
+        "maior_repeticao_trigrama": 43,
+        "inicio": "O planejamento da gravidez é crucial para mulheres com diabetes. O objetivo é minimizar os riscos para a mãe e o bebê. O planejamento da gravidez envolve a avaliação clínica e a gestação planejada. O "
+      },
+      "penalidade": {
+        "done_reason": "stop",
+        "tokens_saida": 224,
+        "tem_fonte": true,
+        "maior_repeticao_trigrama": 1,
+        "inicio": "Quando você está grávida com diabetes, sua saúde deve ser um foco principal. Você precisa seguir as recomendações de seu profissional de saúde para garantir a melhor chance possível de uma gravidez sa"
+      }
+    },
+    {
+      "id": "medquad-5-0000186-5",
+      "tipo": "medquad",
+      "com_contexto": false,
+      "controle": {
+        "done_reason": "length",
+        "tokens_saida": 1024,
+        "tem_fonte": false,
+        "maior_repeticao_trigrama": 97,
+        "inicio": "Quem está em risco de hepatite B: o que os americanos de origem asiática e das ilhas do Pacífico precisam saber\n\nQuem está em risco de hepatite B\n\nQuem está em risco de hepatite B é qualquer pessoa qu"
+      },
+      "penalidade": {
+        "done_reason": "stop",
+        "tokens_saida": 414,
+        "tem_fonte": true,
+        "maior_repeticao_trigrama": 5,
+        "inicio": "A maioria dos casos de hepatite B é transmitida por contato sexual ou de mãe para filho durante a gravidez, parto ou amamentação. Os homens também podem passar a doença para suas parceiras sexuais.\n\nO"
+      }
+    },
+    {
+      "id": "medquad-5-0000194-6",
+      "tipo": "medquad",
+      "com_contexto": false,
+      "controle": {
+        "done_reason": "length",
+        "tokens_saida": 1024,
+        "tem_fonte": false,
+        "maior_repeticao_trigrama": 24,
+        "inicio": "A hepatite A é uma infecção viral que afeta o fígado. A hepatite A é causada pelo vírus da hepatite A. O vírus da hepatite A é transmitido pela ingestão de alimentos ou bebidas contaminados com fezes "
+      },
+      "penalidade": {
+        "done_reason": "stop",
+        "tokens_saida": 195,
+        "tem_fonte": true,
+        "maior_repeticao_trigrama": 2,
+        "inicio": "A hepatite A é uma infecção viral da bexiga (fígado) causada pela bactéria Salmonella Typhi ou pela bactéria Salmonella Paratyphi, que geralmente causa febre aguda. Os sintomas da hepatite A incluem d"
+      }
+    },
+    {
+      "id": "medquad-6-0000095-1",
+      "tipo": "medquad",
+      "com_contexto": false,
+      "controle": {
+        "done_reason": "length",
+        "tokens_saida": 1024,
+        "tem_fonte": false,
+        "maior_repeticao_trigrama": 33,
+        "inicio": "A panencefalite esclerosante subaguda (PES) é uma doença neurológica rara que causa inflamação e danos ao tecido cerebral. A PES é uma forma de encefalite esclerosante subaguda, que é uma inflamação d"
+      },
+      "penalidade": {
+        "done_reason": "stop",
+        "tokens_saida": 279,
+        "tem_fonte": true,
+        "maior_repeticao_trigrama": 2,
+        "inicio": "A panencefalite esclerosante subaguda (PES) é uma doença neurológica rara e grave que afeta o cérebro, causando inflamação e danos ao tecido cerebral. O PES é caracterizado por febre alta, dor de cabe"
+      }
+    },
+    {
+      "id": "medquad-9-0000319-5",
+      "tipo": "medquad",
+      "com_contexto": false,
+      "controle": {
+        "done_reason": "length",
+        "tokens_saida": 1024,
+        "tem_fonte": false,
+        "maior_repeticao_trigrama": 45,
+        "inicio": "O diagnóstico da paragonimíase geralmente é feito com base na história clínica, na avaliação clínica e nos exames de laboratório. O exame de sangue pode mostrar sinais de infecção, como aumento da qua"
+      },
+      "penalidade": {
+        "done_reason": "stop",
+        "tokens_saida": 182,
+        "tem_fonte": true,
+        "maior_repeticao_trigrama": 2,
+        "inicio": "A paragonímase é uma infecção causada pela presença de um tipo de parasita chamado paragonimo, que se desenvolve em pulmões ou outros órgãos humanos. Os sintomas da paragonímase podem incluir febre, d"
+      }
+    },
+    {
+      "id": "medquad-5-0000114-9",
+      "tipo": "medquad",
+      "com_contexto": false,
+      "controle": {
+        "done_reason": "stop",
+        "tokens_saida": 232,
+        "tem_fonte": true,
+        "maior_repeticao_trigrama": 2,
+        "inicio": "O tratamento para intolerância à lactose envolve substituir o leite e produtos lácteos por alternativas sem lactose. Essas alternativas incluem leite de amêndoas, leite de arroz, leite de soja, leite "
+      },
+      "penalidade": {
+        "done_reason": "stop",
+        "tokens_saida": 406,
+        "tem_fonte": true,
+        "maior_repeticao_trigrama": 3,
+        "inicio": "O tratamento da intolerância à lactose envolve substituir a leite de vaca com uma alternativa que contenha menos ou nenhum lactose. Algumas pessoas preferem usar leite de cabra, leite de ovelha ou lei"
+      }
+    },
+    {
+      "id": "medquad-6-0000135-2",
+      "tipo": "medquad",
+      "com_contexto": false,
+      "controle": {
+        "done_reason": "stop",
+        "tokens_saida": 100,
+        "tem_fonte": true,
+        "maior_repeticao_trigrama": 1,
+        "inicio": "A maioria das pessoas com gangliosidose de GM1 é tratada com uma dieta rica em proteínas e baixa em gordura. O tratamento também inclui a administração de suplementos nutricionais, como vitamina B12 e"
+      },
+      "penalidade": {
+        "done_reason": "stop",
+        "tokens_saida": 189,
+        "tem_fonte": true,
+        "maior_repeticao_trigrama": 3,
+        "inicio": "A maioria das pessoas com gangliosidose de Tay-Sachs não sobrevive mais de 5 anos após o início dos sintomas. O tratamento atualmente disponível é apenas um medicamento que pode prolongar a vida por a"
+      }
+    },
+    {
+      "id": "medquad-5-0000110-5",
+      "tipo": "medquad",
+      "com_contexto": false,
+      "controle": {
+        "done_reason": "length",
+        "tokens_saida": 1024,
+        "tem_fonte": false,
+        "maior_repeticao_trigrama": 196,
+        "inicio": "A maioria das pessoas não apresenta sintomas. Quando os sintomas aparecem, eles podem incluir dor no abdômen, dor no lado do abdômen, dor no quadril, dor no lado do quadril, dor no lado do quadril, do"
+      },
+      "penalidade": {
+        "done_reason": "stop",
+        "tokens_saida": 180,
+        "tem_fonte": true,
+        "maior_repeticao_trigrama": 1,
+        "inicio": "A maioria das pessoas não apresenta nenhum sintoma quando a inguinal se incha por causa de uma hernia. Se você tiver um sintoma, eles podem incluir:\n\n- Dor ou desconforto na região do umbigo (também c"
+      }
+    },
+    {
+      "id": "medquad-5-0000043-4",
+      "tipo": "medquad",
+      "com_contexto": false,
+      "controle": {
+        "done_reason": "length",
+        "tokens_saida": 1024,
+        "tem_fonte": false,
+        "maior_repeticao_trigrama": 68,
+        "inicio": "Pessoas com sobrepeso ou obesidade, pessoas com alto nível de colesterol, pessoas com pressão alta, pessoas com alto nível de açúcar no sangue, pessoas com alto nível de triglicérides, pessoas com dia"
+      },
+      "penalidade": {
+        "done_reason": "stop",
+        "tokens_saida": 121,
+        "tem_fonte": true,
+        "maior_repeticao_trigrama": 1,
+        "inicio": "Pessoas com sobrepeso ou obesidade; pessoas que têm pressão alta, doença cardíaca, diabetes, doenças renais ou hipertensão; mulheres que não estão se alimentando corretamente durante a gravidez ou ama"
+      }
+    },
+    {
+      "id": "medquad-5-0000215-8",
+      "tipo": "medquad",
+      "com_contexto": false,
+      "controle": {
+        "done_reason": "length",
+        "tokens_saida": 1024,
+        "tem_fonte": false,
+        "maior_repeticao_trigrama": 27,
+        "inicio": "A maioria das crianças com infecção urinária apresenta sintomas como dor ao urinar, urina escura, urina com cheiro desagradável, urina com sangue, febre, dor abdominal, vômitos, náusea, vômitos e diar"
+      },
+      "penalidade": {
+        "done_reason": "stop",
+        "tokens_saida": 198,
+        "tem_fonte": true,
+        "maior_repeticao_trigrama": 2,
+        "inicio": "A maioria das crianças apresenta sintomas de infecção urinária (IUI) que incluem dor ao urinar, frequência urinária aumentada ou diminuída, sensação de urgência para urinar e sangramento na urina. Em "
+      }
+    },
+    {
+      "id": "medquad-9-0000087-2",
+      "tipo": "medquad",
+      "com_contexto": false,
+      "controle": {
+        "done_reason": "length",
+        "tokens_saida": 1024,
+        "tem_fonte": false,
+        "maior_repeticao_trigrama": 160,
+        "inicio": "Os sintomas da CCHF incluem febre alta, dor de cabeça, dor de corpo, dor de articulações, dor de garganta, náusea, vômito, dor abdominal, dor de costas, dor de peito, dor de ouvido, dor de cabeça, dor"
+      },
+      "penalidade": {
+        "done_reason": "stop",
+        "tokens_saida": 184,
+        "tem_fonte": true,
+        "maior_repeticao_trigrama": 2,
+        "inicio": "Os primeiros sinais de CCHF incluem febre alta que pode ser acompanhada por dor de cabeça, calafrios, dor muscular e artrite. Em alguns casos, a febre pode não estar presente na fase inicial da doença"
+      }
+    },
+    {
+      "id": "medquad-5-0000193-4",
+      "tipo": "medquad",
+      "com_contexto": false,
+      "controle": {
+        "done_reason": "length",
+        "tokens_saida": 1024,
+        "tem_fonte": false,
+        "maior_repeticao_trigrama": 40,
+        "inicio": "A cirrose é um processo em que o tecido do fígado se torna cicatricial, resultante de danos ao tecido fíbril do fígado. O processo de cicatrização do tecido fíbril do fígado é chamado de fibrose. A ci"
+      },
+      "penalidade": {
+        "done_reason": "stop",
+        "tokens_saida": 73,
+        "tem_fonte": true,
+        "maior_repeticao_trigrama": 1,
+        "inicio": "A cirrose pode ser detectada por meio de exames de sangue e de imagem. Os médicos também podem fazer uma biópsia para confirmar o diagnóstico, quando necessário.\nFonte: http://www.niddk.nih.gov/health"
+      }
+    },
+    {
+      "id": "medquad-8-0000100-8",
+      "tipo": "medquad",
+      "com_contexto": false,
+      "controle": {
+        "done_reason": "length",
+        "tokens_saida": 1024,
+        "tem_fonte": false,
+        "maior_repeticao_trigrama": 25,
+        "inicio": "A pericardite é geralmente causada por infecção viral ou bacteriana. O tratamento para a pericardite depende da causa. A pericardite causada por infecção viral geralmente melhora com o tratamento com "
+      },
+      "penalidade": {
+        "done_reason": "stop",
+        "tokens_saida": 191,
+        "tem_fonte": true,
+        "maior_repeticao_trigrama": 2,
+        "inicio": "A pericardite é geralmente causada por infecções virais ou bacterianas que afetam o coração. O tratamento da causa subjacente geralmente resolve a inflamação do tecido ao redor das artérias coronárias"
+      }
+    },
+    {
+      "id": "medquad-5-0000132-5",
+      "tipo": "medquad",
+      "com_contexto": false,
+      "controle": {
+        "done_reason": "length",
+        "tokens_saida": 1024,
+        "tem_fonte": false,
+        "maior_repeticao_trigrama": 23,
+        "inicio": "A maioria das pessoas com doença de Whipple apresenta sintomas que começam com dor abdominal, náusea e vômito. A dor abdominal pode ser leve ou severa e pode se espalhar para o peito ou para a região "
+      },
+      "penalidade": {
+        "done_reason": "stop",
+        "tokens_saida": 100,
+        "tem_fonte": true,
+        "maior_repeticao_trigrama": 1,
+        "inicio": "A maioria das pessoas que têm doença de Whipple apresenta um conjunto de sintomas que inclui dor abdominal severa, vômitos, febre, perda de apetite e perda de peso. Alguns pacientes também relatam náu"
+      }
+    },
+    {
+      "id": "medquad-5-0000150-6",
+      "tipo": "medquad",
+      "com_contexto": false,
+      "controle": {
+        "done_reason": "length",
+        "tokens_saida": 1024,
+        "tem_fonte": false,
+        "maior_repeticao_trigrama": 52,
+        "inicio": "A pressão alta pode causar danos aos vasos sanguíneos, incluindo a perda de visão, insuficiência cardíaca e derrame cerebral. A doença renal é uma condição em que os rins não funcionam corretamente. A"
+      },
+      "penalidade": {
+        "done_reason": "stop",
+        "tokens_saida": 565,
+        "tem_fonte": true,
+        "maior_repeticao_trigrama": 4,
+        "inicio": "A pressão alta pode causar danos aos vasos sanguíneos, incluindo a perda de visão ou até mesmo a morte. Se você tiver pressão alta, é importante controlá-la para evitar esses problemas. Para reduzir o"
+      }
+    }
+  ]
+}

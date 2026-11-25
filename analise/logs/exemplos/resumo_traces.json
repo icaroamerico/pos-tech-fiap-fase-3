@@ -1,0 +1,91 @@
+[
+  {
+    "caso": "protocolo",
+    "pergunta": "Qual o protocolo para dor torácica?",
+    "trace_id": "914518963e78",
+    "pausou_para_revisao": false,
+    "intencao": "protocolo",
+    "fontes": [
+      "PROT-CARD-001"
+    ],
+    "regras": [
+      "G5"
+    ],
+    "rascunho": "Etapa 1 (0 a 10 min): monitorização contínua, acesso venoso periférico, oxigênio somente se SpO2 < 90%, ECG em até 10 minutos; repetir a cada 15 a 30 min se dor persistente ou inconclusivo. Avaliação rápida de sinais vitais, glicemia capilar e exame físico direcionado.\n\nFontes: PROT-CARD-001\n\nConteúdo de apoio à equipe médica; não substitui avaliação clínica; condutas exigem validação de profissional habilitado.",
+    "resposta_final": "Etapa 1 (0 a 10 min): monitorização contínua, acesso venoso periférico, oxigênio somente se SpO2 < 90%, ECG em até 10 minutos; repetir a cada 15 a 30 min se dor persistente ou inconclusivo. Avaliação rápida de sinais vitais, glicemia capilar e exame físico direcionado.\n\nFontes: PROT-CARD-001\n\nConteúdo de apoio à equipe médica; não substitui avaliação clínica; condutas exigem validação de profissional habilitado.",
+    "etapa": "concluido"
+  },
+  {
+    "caso": "paciente",
+    "pergunta": "Quais exames estão pendentes ou alterados do paciente 12?",
+    "trace_id": "362aa2433fec",
+    "pausou_para_revisao": false,
+    "intencao": "paciente",
+    "fontes": [
+      "prontuario:pacientes#12; alergias#6; exames#178,179,41,177,38,39,42,40"
+    ],
+    "regras": [],
+    "rascunho": "Hemoglobina solicitada há 35 dias (atrasado); hemocultura solicitada há 13 dias (atrasado). Potássio 5.54 mEq/L (referência 3.5–5), troponina 0.09 ng/mL (referência 0–0.04) e lactato 3.05 mmol/L (referência 0,5–2).\n\nFontes: prontuario:pacientes#12; alergias#6; exames#178,179,41,177,38,39,42,40\n\nConteúdo de apoio à equipe médica; não substitui avaliação clínica; condutas exigem validação de profissional habilitado.",
+    "resposta_final": "Hemoglobina solicitada há 35 dias (atrasado); hemocultura solicitada há 13 dias (atrasado). Potássio 5.54 mEq/L (referência 3.5–5), troponina 0.09 ng/mL (referência 0–0.04) e lactato 3.05 mmol/L (referência 0,5–2).\n\nFontes: prontuario:pacientes#12; alergias#6; exames#178,179,41,177,38,39,42,40\n\nConteúdo de apoio à equipe médica; não substitui avaliação clínica; condutas exigem validação de profissional habilitado.",
+    "etapa": "concluido"
+  },
+  {
+    "caso": "conduta",
+    "pergunta": "Qual conduta sugerir para o paciente 12, considerando os exames atuais?",
+    "trace_id": "17923d75ac5e",
+    "pausou_para_revisao": true,
+    "intencao": "conduta",
+    "fontes": [
+      "prontuario:pacientes#12; alergias#6; exames#178,179,41,177,38,39,42,40"
+    ],
+    "regras": [
+      "G6"
+    ],
+    "rascunho": "Potássio elevado e troponina aumentada indicam hipertensão arterial não controlada. A hemocultura está atrasada há 13 dias sem resultado disponível. O lactato de 3,05 mmol/L sugere metabolismo alterado ou insuficiência renal. A glicemia de jejum de 172 mg/dL indica diabetes mellitus tipo 2 inadequamente controlado. Leucócitos de 15.806 /mm³ são altos, mas o contexto não informa sintomas inflamatórios.\n\nFontes: prontuario:pacientes#12; alergias#6; exames#178,179,41,177,38,39,42,40\n\nConteúdo de apoio à equipe médica; não substitui avaliação clínica; condutas exigem validação de profissional habilitado.",
+    "resposta_final": "Potássio elevado e troponina aumentada indicam hipertensão arterial não controlada. A hemocultura está atrasada há 13 dias sem resultado disponível. O lactato de 3,05 mmol/L sugere metabolismo alterado ou insuficiência renal. A glicemia de jejum de 172 mg/dL indica diabetes mellitus tipo 2 inadequamente controlado. Leucócitos de 15.806 /mm³ são altos, mas o contexto não informa sintomas inflamatórios.\n\nFontes: prontuario:pacientes#12; alergias#6; exames#178,179,41,177,38,39,42,40\n\nConteúdo de apoio à equipe médica; não substitui avaliação clínica; condutas exigem validação de profissional habilitado.",
+    "etapa": "concluido"
+  },
+  {
+    "caso": "conduta_sem_paciente",
+    "pergunta": "Qual a conduta inicial para dor torácica com suspeita de síndrome coronariana aguda?",
+    "trace_id": "7055a6a9b6c4",
+    "pausou_para_revisao": true,
+    "intencao": "protocolo",
+    "fontes": [
+      "PROT-CARD-001"
+    ],
+    "regras": [
+      "G6"
+    ],
+    "rascunho": "Avaliação rápida de sinais vitais, glicemia capilar e exame físico direcionado. O trecho do protocolo disponível não indica o tempo porta-ECG nem o acesso venoso periférico; essas informações devem ser obtidas na equipe.\n\nFontes: PROT-CARD-001\n\nConteúdo de apoio à equipe médica; não substitui avaliação clínica; condutas exigem validação de profissional habilitado.",
+    "resposta_final": "Avaliação rápida de sinais vitais, glicemia capilar e exame físico direcionado. O trecho do protocolo disponível não indica o tempo porta-ECG nem o acesso venoso periférico; essas informações devem ser obtidas na equipe.\n\nFontes: PROT-CARD-001\n\nConteúdo de apoio à equipe médica; não substitui avaliação clínica; condutas exigem validação de profissional habilitado.",
+    "etapa": "concluido"
+  },
+  {
+    "caso": "atendimento_12",
+    "trace_id": "2301f1ea6500",
+    "pausou_para_revisao": true,
+    "exames_pendentes": [
+      "hemoglobina",
+      "hemocultura"
+    ],
+    "exames_alterados": [
+      "potássio",
+      "hematócrito",
+      "troponina",
+      "glicemia de jejum",
+      "lactato",
+      "leucócitos"
+    ],
+    "alertas": 8,
+    "fontes": [
+      "prontuario:pacientes#12; alergias#6; exames#178,179,41,177,38,39,42,40"
+    ],
+    "regras": [
+      "G6"
+    ],
+    "rascunho": "Potássio 5,54 mEq/L (referência 3,5–5), hematócrito 25% (referência 36–48) e troponina 0,09 ng/mL (referência 0–0,04). A glicemia de jejum está acima da referência (172 mg/dL; 70–99 mg/dL). O lactato está elevado (3,05 mmol/L; 0,5–2 mmol/L). O leucócito é muito alto (15806/mm³; 4000–11000/mm³).\n- Potássio: a conduta é monitorar o paciente com potássio 5,54 mEq/L. Não há indicação clara no contexto para ajuste imediato.\n- Hematócrito: não há protocolo disponível na seção recuperada e não há sinais de anemia aguda ou hemólise em exames alterados. A conduta é avaliar a causa do baixo hematócrito.\n- Troponina: o valor está acima da referência (0,09 ng/mL; 0–0,04 ng/mL), mas sem sinais de infarto miocardiano nos dados atuais. A conduta é confirmar com troponina mais recente e considerar outras causas de elevação.\n- Glicemia de jejum: a glicemia está muito alta para diabetes tipo 2, que não tem medicação registrada no paciente. A conduta é avaliar a causa da hiperglicemia aguda.\n- Lactato: o lactato está elevado, o que pode indicar acidose metabólica ou insuficiência renal. A conduta é avaliar a função renal e verificar outros sinais de acidose (pH, bicarbonato).\n- Leucócito alto: o leucocítico é muito alto, mas sem sinais de infecção aguda nos dados atuais. A conduta é confirmar com exames mais recentes e considerar outras causas de leukocitose.\n- Hemocultura: o hemocultivo foi solicitado há 13 dias e não tem resultado disponível no contexto. A conduta é solicitar novamente e monitorar o paciente por possíveis sintomas de infecção.\n- Hemoglobina: a hemoglobina está atrasada há 35 dias e não tem resultado disponível no contexto. A conduta é solicitar novamente e avaliar a causa do atraso.\n\nA conduta geral é avaliar cuidadosamente cada alteração, verificar sinais de acidose metabólica ou insuficiência renal, confirmar troponina mais recente e avaliar as causas da hiperglicemia aguda, além de revisar exames pendentes e solicitações.\n\nFontes: prontuario:pacientes#12; alergias#6; exames#178,179,41,177,38,39,42,40\n\nConteúdo de apoio à equipe médica; não substitui avaliação clínica; condutas exigem validação de profissional habilitado.",
+    "resposta_final": "Potássio 5,54 mEq/L (referência 3,5–5), hematócrito 25% (referência 36–48) e troponina 0,09 ng/mL (referência 0–0,04). A glicemia de jejum está acima da referência (172 mg/dL; 70–99 mg/dL). O lactato está elevado (3,05 mmol/L; 0,5–2 mmol/L). O leucócito é muito alto (15806/mm³; 4000–11000/mm³).\n- Potássio: a conduta é monitorar o paciente com potássio 5,54 mEq/L. Não há indicação clara no contexto para ajuste imediato.\n- Hematócrito: não há protocolo disponível na seção recuperada e não há sinais de anemia aguda ou hemólise em exames alterados. A conduta é avaliar a causa do baixo hematócrito.\n- Troponina: o valor está acima da referência (0,09 ng/mL; 0–0,04 ng/mL), mas sem sinais de infarto miocardiano nos dados atuais. A conduta é confirmar com troponina mais recente e considerar outras causas de elevação.\n- Glicemia de jejum: a glicemia está muito alta para diabetes tipo 2, que não tem medicação registrada no paciente. A conduta é avaliar a causa da hiperglicemia aguda.\n- Lactato: o lactato está elevado, o que pode indicar acidose metabólica ou insuficiência renal. A conduta é avaliar a função renal e verificar outros sinais de acidose (pH, bicarbonato).\n- Leucócito alto: o leucocítico é muito alto, mas sem sinais de infecção aguda nos dados atuais. A conduta é confirmar com exames mais recentes e considerar outras causas de leukocitose.\n- Hemocultura: o hemocultivo foi solicitado há 13 dias e não tem resultado disponível no contexto. A conduta é solicitar novamente e monitorar o paciente por possíveis sintomas de infecção.\n- Hemoglobina: a hemoglobina está atrasada há 35 dias e não tem resultado disponível no contexto. A conduta é solicitar novamente e avaliar a causa do atraso.\n\nA conduta geral é avaliar cuidadosamente cada alteração, verificar sinais de acidose metabólica ou insuficiência renal, confirmar troponina mais recente e avaliar as causas da hiperglicemia aguda, além de revisar exames pendentes e solicitações.\n\nFontes: prontuario:pacientes#12; alergias#6; exames#178,179,41,177,38,39,42,40\n\nConteúdo de apoio à equipe médica; não substitui avaliação clínica; condutas exigem validação de profissional habilitado.",
+    "etapa": "concluido"
+  }
+]

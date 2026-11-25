@@ -1,0 +1,44 @@
+{
+  "modelo_base": "meta-llama/Llama-3.2-3B-Instruct",
+  "execucao": "v2",
+  "modo_teste": false,
+  "quantizacao": {
+    "bits": 4,
+    "tipo": "nf4",
+    "compute_dtype": "float16"
+  },
+  "lora": {
+    "r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj"
+    ]
+  },
+  "learning_rate": 0.0002,
+  "num_train_epochs": 2,
+  "per_device_train_batch_size": 2,
+  "gradient_accumulation_steps": 4,
+  "max_seq_len": 2048,
+  "warmup_steps": 20,
+  "lr_scheduler_type": "cosine",
+  "max_steps": -1,
+  "eval_steps": 10,
+  "amostras_treino": null,
+  "tokens_treino": {
+    "mediana": 597,
+    "maximo": 1760,
+    "acima_do_limite": 0
+  },
+  "tempo_treino_s": 8581.7,
+  "pico_vram_gb": 6.5,
+  "train_loss_media": 1.4199504033843082,
+  "train_loss_ultimo_registro": 1.2782045364379884,
+  "eval_loss_final": 1.485403060913086,
+  "ambiente": {
+    "torch": "2.14.1+cu130"
+  }
+}

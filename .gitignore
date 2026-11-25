@@ -1,0 +1,45 @@
+# Arquivos locais de validação/implementação (nunca versionar)
+pasta_ignore/
+
+# Segredos (nunca versionar)
+.env
+*.pem
+
+# Ambiente Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Modelos e pesos (ficam no EC2 / pesados demais para o git)
+models/*
+!models/Modelfile
+!models/system_prompt.txt
+*.gguf
+*.safetensors
+*.bin
+
+# Dados gerados (amostras em data/amostras/ continuam versionadas)
+data/raw/
+data/processed/full/
+data/hospital.db
+vectorstore/
+vectorstore_medquad/
+
+# Logs de execução (exemplos curados continuam versionados)
+analise/logs/*.jsonl
+!analise/logs/exemplos/
+
+# Terraform (estado tem IDs/IP da conta; .terraform.lock.hcl continua versionado)
+terraform/.terraform/
+*.tfstate
+*.tfstate.*
+terraform/terraform.tfvars
+crash.log
+
+# Sistema
+.DS_Store
+
+# Configurações locais de ferramentas de desenvolvimento
+.claude/
