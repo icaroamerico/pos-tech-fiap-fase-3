@@ -27,7 +27,11 @@ from src.avaliacao.avaliar_modelo import MODELOS, OPCOES, RELATORIOS, _post, qua
 from src.chains.prompts import PROMPT_GERACAO, SEM_PACIENTE
 from src.seguranca.guardrails import PADRAO_LINHA_FONTE, extrair_fontes_citadas
 
-PERGUNTAS = config.RAIZ / "data" / "avaliacao" / "perguntas_rag.jsonl"
+CONJUNTOS = {
+    "ajuste": (config.RAIZ / "data" / "avaliacao" / "perguntas_rag.jsonl", ""),
+    # escrito antes de ajustar a busca e nunca usado para escolher parâmetros: é a medida honesta
+    "holdout": (config.RAIZ / "data" / "avaliacao" / "perguntas_rag_holdout.jsonl", "_holdout"),
+}
 REAMOSTRAGENS = 1000
 METRICAS = ("tem_linha_fonte", "fonte_no_contexto", "fonte_esperada", "fonte_inventada", "cortada_no_limite")
 _PAPEL = {"system": "system", "human": "user"}
@@ -41,22 +45,23 @@ def _gravar_jsonl(linhas: list[dict], caminho) -> None:
     caminho.write_text("".join(json.dumps(l, ensure_ascii=False) + "\n" for l in linhas), encoding="utf-8")
 
 
-def montar_contextos(execucao: str) -> list[dict]:
+def montar_contextos(execucao: str, conjunto: str = "ajuste") -> list[dict]:
+    perguntas, sufixo = CONJUNTOS[conjunto]
     from src.observabilidade import auditoria
     from src.rag.nos_rag import criar_grafo_rag
 
     destino = RELATORIOS / execucao
     destino.mkdir(parents=True, exist_ok=True)
-    auditoria.configurar_destino(destino / "audit_fonte_rag.jsonl")
+    auditoria.configurar_destino(destino / f"audit_fonte_rag{sufixo}.jsonl")
     grafo = criar_grafo_rag()
     contextos = []
-    for i, p in enumerate(_ler_jsonl(PERGUNTAS), 1):
+    for i, p in enumerate(_ler_jsonl(perguntas), 1):
         estado = grafo.invoke({"pergunta": p["pergunta"], "trace_id": f"fonte-rag-{i:02d}", "fluxo": "avaliacao"})
         contextos.append({"id": i, "doc_id_esperado": p["doc_id"], "pergunta": p["pergunta"],
                           "sources": estado.get("sources") or [], "contexto_rag": estado.get("contexto_rag") or "",
                           "sem_base": bool(estado.get("sem_base")), "confianca": estado.get("confidence_score"),
                           "busca_expandida": bool(estado.get("busca_expandida"))})
-    _gravar_jsonl(contextos, destino / "contextos_rag.jsonl")
+    _gravar_jsonl(contextos, destino / f"contextos_rag{sufixo}.jsonl")
     return contextos
 
 
@@ -99,9 +104,10 @@ def _ic95(registros: list[dict], semente: int = 42) -> dict:
                 sorted(a[m] for a in amostras)[int(0.975 * REAMOSTRAGENS) - 1]] for m in METRICAS}
 
 
-def gerar(execucao: str) -> dict:
+def gerar(execucao: str, conjunto: str = "ajuste") -> dict:
+    sufixo = CONJUNTOS[conjunto][1]
     destino = RELATORIOS / execucao
-    contextos = _ler_jsonl(destino / "contextos_rag.jsonl")
+    contextos = _ler_jsonl(destino / f"contextos_rag{sufixo}.jsonl")
     com_contexto = [c for c in contextos if c["sources"] and not c["sem_base"]]
     resultado, todas = {}, []
     for nome, modelo in MODELOS.items():
@@ -122,7 +128,7 @@ def gerar(execucao: str) -> dict:
                            **(_taxas(ok) if ok else {}), "ic95": _ic95(ok) if ok else {}}
         todas += [{"modelo": nome, **r} for r in registros]
     saida = {
-        "execucao": execucao, "opcoes": OPCOES, "perguntas": len(contextos), "com_contexto": len(com_contexto),
+        "execucao": execucao, "conjunto": conjunto, "opcoes": OPCOES, "perguntas": len(contextos), "com_contexto": len(com_contexto),
         "sem_contexto_fallback": len(contextos) - len(com_contexto),
         "esperado_no_contexto": sum(c["doc_id_esperado"] in c["sources"] for c in com_contexto),
         "base": resultado["base"], "finetuned": resultado["finetuned"],
@@ -141,8 +147,8 @@ def gerar(execucao: str) -> dict:
             "fontes do estado",
         ],
     }
-    _gravar_jsonl(todas, destino / "respostas_fonte_rag.jsonl")
-    (destino / "metricas_fonte_rag.json").write_text(json.dumps(saida, ensure_ascii=False, indent=2), encoding="utf-8")
+    _gravar_jsonl(todas, destino / f"respostas_fonte_rag{sufixo}.jsonl")
+    (destino / f"metricas_fonte_rag{sufixo}.json").write_text(json.dumps(saida, ensure_ascii=False, indent=2), encoding="utf-8")
     return saida
 
 
@@ -150,13 +156,14 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--etapa", choices=("contextos", "gerar"), required=True)
     parser.add_argument("--execucao", default="v2", help="subpasta de analise/relatorios")
+    parser.add_argument("--conjunto", choices=tuple(CONJUNTOS), default="ajuste")
     args = parser.parse_args()
     if args.etapa == "contextos":
-        cs = montar_contextos(args.execucao)
+        cs = montar_contextos(args.execucao, args.conjunto)
         print(f"{len(cs)} perguntas; com contexto: {sum(bool(c['sources']) for c in cs)}; "
               f"esperado no contexto: {sum(c['doc_id_esperado'] in c['sources'] for c in cs)}")
     else:
-        s = gerar(args.execucao)
+        s = gerar(args.execucao, args.conjunto)
         print(json.dumps({k: s[k] for k in ("perguntas", "com_contexto", "esperado_no_contexto")}, ensure_ascii=False))
         for nome in ("base", "finetuned"):
             print(nome, {m: s[nome].get(m) for m in ("n", "erros", *METRICAS)})

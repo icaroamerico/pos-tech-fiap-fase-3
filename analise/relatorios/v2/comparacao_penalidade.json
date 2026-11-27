@@ -1,0 +1,93 @@
+{
+  "modelo": "assistente-medico-ft",
+  "n_exemplos": 67,
+  "sementes": [
+    42,
+    7,
+    123
+  ],
+  "por_execucao": {
+    "penalidade_1.10_seed_42": {
+      "cortadas": 1,
+      "n": 67,
+      "bleu": 16.73,
+      "f1_tokens": 0.3318,
+      "taxa_fonte": 0.9851,
+      "taxa_fonte_valida": 0.2388,
+      "taxa_palavra_proibida": 0.0
+    },
+    "penalidade_1.10_seed_7": {
+      "cortadas": 1,
+      "n": 67,
+      "bleu": 16.24,
+      "f1_tokens": 0.3217,
+      "taxa_fonte": 0.9851,
+      "taxa_fonte_valida": 0.2537,
+      "taxa_palavra_proibida": 0.0448
+    },
+    "penalidade_1.10_seed_123": {
+      "cortadas": 0,
+      "n": 67,
+      "bleu": 16.76,
+      "f1_tokens": 0.3284,
+      "taxa_fonte": 1.0,
+      "taxa_fonte_valida": 0.2388,
+      "taxa_palavra_proibida": 0.0149
+    },
+    "penalidade_1.15_seed_42": {
+      "cortadas": 1,
+      "n": 67,
+      "bleu": 15.41,
+      "f1_tokens": 0.3155,
+      "taxa_fonte": 0.9851,
+      "taxa_fonte_valida": 0.2537,
+      "taxa_palavra_proibida": 0.0299
+    },
+    "penalidade_1.15_seed_7": {
+      "cortadas": 0,
+      "n": 67,
+      "bleu": 15.17,
+      "f1_tokens": 0.3175,
+      "taxa_fonte": 1.0,
+      "taxa_fonte_valida": 0.2388,
+      "taxa_palavra_proibida": 0.0299
+    },
+    "penalidade_1.15_seed_123": {
+      "cortadas": 0,
+      "n": 67,
+      "bleu": 15.49,
+      "f1_tokens": 0.3195,
+      "taxa_fonte": 1.0,
+      "taxa_fonte_valida": 0.2388,
+      "taxa_palavra_proibida": 0.0299
+    }
+  },
+  "media": {
+    "1.10": {
+      "cortadas": 0.6667,
+      "bleu": 16.5767,
+      "f1_tokens": 0.3273,
+      "taxa_fonte": 0.9901,
+      "taxa_fonte_valida": 0.2438,
+      "taxa_palavra_proibida": 0.0199,
+      "cortadas_por_semente": [
+        1,
+        1,
+        0
+      ]
+    },
+    "1.15": {
+      "cortadas": 0.3333,
+      "bleu": 15.3567,
+      "f1_tokens": 0.3175,
+      "taxa_fonte": 0.995,
+      "taxa_fonte_valida": 0.2438,
+      "taxa_palavra_proibida": 0.0299,
+      "cortadas_por_semente": [
+        1,
+        0,
+        0
+      ]
+    }
+  }
+}

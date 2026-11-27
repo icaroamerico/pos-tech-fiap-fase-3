@@ -1,5 +1,6 @@
 {
   "execucao": "v2",
+  "conjunto": "ajuste",
   "opcoes": {
     "temperature": 0.2,
     "num_predict": 1024,
@@ -7,31 +8,31 @@
     "repeat_last_n": 128
   },
   "perguntas": 36,
-  "com_contexto": 27,
-  "sem_contexto_fallback": 9,
-  "esperado_no_contexto": 21,
+  "com_contexto": 35,
+  "sem_contexto_fallback": 1,
+  "esperado_no_contexto": 33,
   "base": {
     "modelo": "llama3.2:3b",
     "quantizacao": "Q4_K_M",
-    "n": 27,
+    "n": 35,
     "erros": 0,
-    "tem_linha_fonte": 0.963,
-    "fonte_no_contexto": 0.9259,
-    "fonte_esperada": 0.7037,
+    "tem_linha_fonte": 0.9429,
+    "fonte_no_contexto": 0.8857,
+    "fonte_esperada": 0.8286,
     "fonte_inventada": 0.0,
     "cortada_no_limite": 0.0,
     "ic95": {
       "tem_linha_fonte": [
-        0.8889,
+        0.8571,
         1.0
       ],
       "fonte_no_contexto": [
-        0.8148,
-        1.0
+        0.7714,
+        0.9714
       ],
       "fonte_esperada": [
-        0.5185,
-        0.8519
+        0.6857,
+        0.9429
       ],
       "fonte_inventada": [
         0.0,
@@ -46,11 +47,11 @@
   "finetuned": {
     "modelo": "assistente-medico-ft",
     "quantizacao": "Q4_K_M",
-    "n": 27,
+    "n": 35,
     "erros": 0,
     "tem_linha_fonte": 1.0,
     "fonte_no_contexto": 1.0,
-    "fonte_esperada": 0.7778,
+    "fonte_esperada": 0.9143,
     "fonte_inventada": 0.0,
     "cortada_no_limite": 0.0,
     "ic95": {
@@ -63,8 +64,8 @@
         1.0
       ],
       "fonte_esperada": [
-        0.6296,
-        0.9259
+        0.8286,
+        1.0
       ],
       "fonte_inventada": [
         0.0,

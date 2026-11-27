@@ -35,7 +35,8 @@ RECUSA_PACIENTE_INEXISTENTE = "Paciente {pid} não encontrado no prontuário."
 RESET_TURNO = {
     "intencao": None, "origem_classificacao": None, "paciente_id": None, "bloqueado": False, "motivo_recusa": None,
     "contexto_paciente": "", "fonte_paciente": None, "alergias_paciente": [],
-    "raw_documents": [], "filtered_documents": [], "confidence_score": 0.0, "busca_expandida": False,
+    "consulta_busca": None, "raw_documents": [], "filtered_documents": [], "confidence_score": 0.0,
+    "busca_expandida": False,
     "contexto_rag": "", "sources": [], "sem_base": False,
     "resposta_modelo": "", "resposta_rascunho": "", "resposta_final": "",
     "violacoes_guardrail": None, "requer_revisao": False, "decisao_humana": None, "verificada_por_humano": False,

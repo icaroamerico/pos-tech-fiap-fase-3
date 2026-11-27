@@ -21,6 +21,7 @@ import config
 from src.observabilidade.callbacks import HANDLER
 
 PAPEIS_CLAUDE = {"roteador": config.CLAUDE_MODELO_RAPIDO, "filtro": config.CLAUDE_MODELO_RAPIDO,
+                 "reescrita": config.CLAUDE_MODELO_RAPIDO,
                  "alerta": config.CLAUDE_MODELO_RAPIDO, "geracao": config.CLAUDE_MODELO_RAPIDO}  # Sonnet 5.5 esgota 2048 tokens em raciocínio; Haiku 5.5 gera o JSON
 
 _STOP = {"qual", "quais", "para", "como", "sobre", "paciente", "protocolo", "deve", "fazer", "conduta",
@@ -97,6 +98,7 @@ ROTEIROS: dict[str, Callable[[str], str]] = {
     "roteador": _fake_roteador, "filtro": _fake_filtro, "resposta": _fake_resposta,
     "alerta": lambda p: "Alerta: " + p.rsplit("sobre:", 1)[-1].strip(),
     "geracao": lambda p: "Texto sintético de exemplo (modo fake).",
+    "reescrita": lambda p: p.rsplit("Pergunta:", 1)[-1].strip(),  # no modo fake, a consulta é a própria pergunta
 }
 
 

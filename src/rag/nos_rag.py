@@ -11,10 +11,10 @@
 from typing import TypedDict
 
 from langchain_core.documents import Document
-from langchain_core.output_parsers import JsonOutputParser
+from langchain_core.output_parsers import JsonOutputParser, StrOutputParser
 from langgraph.graph import END, StateGraph
 
-from src.chains.prompts import PROMPT_FILTRO_RELEVANCIA
+from src.chains.prompts import PROMPT_FILTRO_RELEVANCIA, PROMPT_REESCRITA_BUSCA
 from src.llm.fabrica_llm import get_llm
 from src.observabilidade.auditoria import monitor_node_execution
 from src.rag.retriever import recuperar
@@ -22,6 +22,7 @@ from src.rag.retriever import recuperar
 LIMIAR_GERAR = 0.8
 LIMIAR_EXPANDIR = 0.5
 MAX_TRECHOS_CONTEXTO = 4
+MARGEM_NOTA = 2  # trechos com nota até 2 pontos abaixo da melhor entram no contexto
 SEM_INFORMACAO = "Não há informação suficiente nos protocolos internos."
 
 
@@ -33,6 +34,7 @@ class EstadoRAG(TypedDict, total=False):
     papel: str
     fluxo: str
     pergunta: str
+    consulta_busca: str | None
     raw_documents: list[Document]
     filtered_documents: list[Document]
     confidence_score: float
@@ -47,12 +49,25 @@ def _hist(state: dict, texto: str) -> list[str]:
     return [*state.get("historico_decisoes", []), texto]
 
 
+def reescrever_consulta(pergunta: str) -> str | None:
+    """Pergunta em termos clínicos para a busca. Se o LLM falhar, a busca segue só com a pergunta original."""
+    try:
+        texto = (PROMPT_REESCRITA_BUSCA | get_llm("reescrita") | StrOutputParser()).invoke({"pergunta": pergunta})
+    except Exception:  # sem a reescrita a busca continua funcionando, só fica menos precisa
+        return None
+    linhas = [l.strip() for l in texto.strip().splitlines() if l.strip()]
+    return linhas[0][:300] if linhas else None
+
+
 @monitor_node_execution
 def retrieve_documents(state: dict) -> dict:
     expandido = state.get("busca_expandida", False)
-    docs = recuperar(state["pergunta"], expandido=expandido)
-    return {"raw_documents": docs,
-            "historico_decisoes": _hist(state, f"RAG: {len(docs)} trechos recuperados (expandido={expandido})")}
+    # A reescrita é feita uma vez por pergunta; a busca expandida reaproveita a do estado.
+    consulta = state.get("consulta_busca") if expandido else reescrever_consulta(state["pergunta"])
+    docs = recuperar(state["pergunta"], expandido=expandido, consulta=consulta)
+    return {"raw_documents": docs, "consulta_busca": consulta,
+            "historico_decisoes": _hist(state, f"RAG: {len(docs)} trechos recuperados (expandido={expandido}; "
+                                               f"consulta: {consulta or 'só a pergunta'})")}
 
 
 @monitor_node_execution
@@ -60,7 +75,9 @@ def filter_and_rank(state: dict) -> dict:
     docs = state.get("raw_documents", [])
     if not docs:
         return {"filtered_documents": [], "confidence_score": 0.0}
-    trechos = "\n\n".join(f"[Trecho {i}] {d.page_content[:500]}" for i, d in enumerate(docs, 1))
+    # O trecho vai inteiro (até ~1.000 caracteres). Cortado em 500, o filtro deixava de ver a parte que responde
+    # à pergunta e descartava o protocolo certo mesmo quando ele vinha em 1º lugar na busca.
+    trechos = "\n\n".join(f"[Trecho {i}] {d.page_content}" for i, d in enumerate(docs, 1))
     cadeia = PROMPT_FILTRO_RELEVANCIA | get_llm("filtro") | JsonOutputParser()
     try:
         avaliacoes = cadeia.invoke({"pergunta": state["pergunta"], "trechos": trechos})
@@ -70,9 +87,16 @@ def filter_and_rank(state: dict) -> dict:
     pares = [(docs[a["trecho"] - 1], a.get("nota", 5)) for a in avaliacoes
              if a.get("relevante") and 1 <= a.get("trecho", 0) <= len(docs)]
     pares.sort(key=lambda p: p[1], reverse=True)
-    confianca = sum(n for _, n in pares) / len(pares) / 10 if pares else 0.0
-    return {"filtered_documents": [d for d, _ in pares[:MAX_TRECHOS_CONTEXTO]], "confidence_score": round(confianca, 3),
-            "historico_decisoes": _hist(state, f"RAG: {len(pares)} relevantes, confiança {confianca:.2f}")}
+    # Confiança = melhor nota: um trecho bom basta para responder. Com a média, trechos fracos marcados como
+    # relevantes puxavam a nota para baixo e mandavam para o fallback perguntas que tinham o protocolo certo.
+    melhor = pares[0][1] if pares else 0
+    confianca = melhor / 10
+    # Só vão para o modelo os trechos perto da melhor nota. Trechos fracos de outros protocolos faziam o modelo
+    # pequeno usar ou citar o protocolo errado.
+    escolhidos = [d for d, n in pares if n >= melhor - MARGEM_NOTA][:MAX_TRECHOS_CONTEXTO]
+    return {"filtered_documents": escolhidos, "confidence_score": round(confianca, 3),
+            "historico_decisoes": _hist(state, f"RAG: {len(pares)} relevantes, {len(escolhidos)} no contexto, "
+                                               f"confiança {confianca:.2f}")}
 
 
 def confidence_router(state: dict) -> str:

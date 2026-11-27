@@ -97,3 +97,24 @@ def test_g6_pergunta_que_pede_conduta_vai_para_revisao_mesmo_sem_paciente():
     # sem fonte a resposta vira a recusa padrão do G7: não há o que revisar
     texto, _, revisao = g.aplicar_saida("Texto.", [], "protocolo", pergunta=pergunta)
     assert revisao is False and g.SEM_BASE in texto
+
+
+# --- G7: documento citado no corpo do texto ---
+
+def test_g7_documento_fora_do_estado_no_corpo_vai_para_revisao():
+    texto, res, revisao = g.aplicar_saida("Conforme o PROT-PNEU-003, PAM < 65 mmHg indica choque.\nFonte: PROT-INFE-001",
+                                          ["PROT-INFE-001"], "protocolo")
+    g7 = next(r for r in res if r["regra"] == "G7_fonte_alucinada")
+    assert revisao is True and not g7["ok"] and "PROT-PNEU-003" in g7["detalhe"] and "no texto" in g7["detalhe"]
+    assert texto.endswith(DISCLAIMER) and "Fontes: PROT-INFE-001" in texto
+
+
+def test_g7_documento_do_estado_no_corpo_nao_e_violacao():
+    _, res, revisao = g.aplicar_saida("Conforme o PROT-INFE-001, reavaliar em 1 hora.\nFonte: PROT-INFE-001",
+                                      ["PROT-INFE-001"], "protocolo")
+    assert revisao is False and "G7_fonte_alucinada" not in {r["regra"] for r in g.violacoes(res)}
+
+
+def test_g7_sem_fonte_no_estado_nao_pede_revisao():
+    texto, _, revisao = g.aplicar_saida("Conforme o PROT-PNEU-003, tratar.", [], "protocolo")
+    assert revisao is False and g.SEM_BASE in texto

@@ -4,6 +4,7 @@
 #            k=6, fetch_k=20, lambda_mult=0.7 (valores da aula). Busca expandida usa k/fetch_k maiores.
 # IMPACTO: nos_rag.retrieve_documents usa criar_retriever; trocar parâmetros aqui afeta precision@k (Fase 10).
 
+import re
 from functools import lru_cache
 from pathlib import Path
 
@@ -44,9 +45,56 @@ def carregar_medquad(caminho: str | None = None) -> FAISS | None:
     return _carregar(str(destino)) if destino.exists() else None
 
 
-def recuperar(pergunta: str, expandido: bool = False) -> list:
-    """Trechos internos (MMR) seguidos dos trechos mais próximos do MedQuAD, quando esse índice existe."""
-    docs = criar_retriever(carregar_vectorstore(), expandido=expandido).invoke(pergunta)
+# Pergunta sobre POP, laudo, receita ou medicamento: a busca fica como estava (MMR).
+# As demais são perguntas de sintoma ou de conduta, e a resposta costuma estar num protocolo. Nelas, o índice
+# costuma trazer receitas e laudos com mais palavras em comum com a pergunta e empurra o protocolo para fora do
+# top-k. Medido em data/avaliacao/perguntas_rag.jsonl (36): o protocolo esperado no top-6 subiu de 24 para 28.
+# Ajuste feito olhando esse mesmo conjunto, sem holdout: o número é otimista.
+PADRAO_NAO_PROTOCOLO = re.compile(r"procedimento|laudo|receita|medicament|exame|\bPOP\b", re.IGNORECASE)
+_PORCAO_BUSCA = 30  # quantos trechos similares são olhados antes de escolher os protocolos
+
+
+def _protocolos_primeiro(vs: FAISS, pergunta: str, k: int) -> list:
+    candidatos = vs.similarity_search(pergunta, k=_PORCAO_BUSCA)
+    protocolos = [d for d in candidatos if str(d.metadata.get("doc_id", "")).startswith("PROT-")]
+    demais = [d for d in candidatos if not str(d.metadata.get("doc_id", "")).startswith("PROT-")]
+    return (protocolos + demais)[:k]
+
+
+def _buscar_internos(vs: FAISS, texto: str, por_protocolo: bool, expandido: bool) -> list:
+    if por_protocolo:
+        return _protocolos_primeiro(vs, texto, PARAMS_EXPANDIDO["k"] if expandido else PARAMS_PADRAO["k"])
+    return criar_retriever(vs, expandido=expandido).invoke(texto)
+
+
+def _intercalar(a: list, b: list, k: int) -> list:
+    """Um trecho de cada lista por vez, sem repetir trecho; completa com o que sobrar e corta em k."""
+    saida, vistos = [], set()
+    pares = [d for par in zip(a, b) for d in par] + a[len(b):] + b[len(a):]
+    for d in pares:
+        chave = (d.metadata.get("doc_id"), d.page_content)
+        if chave not in vistos:
+            vistos.add(chave)
+            saida.append(d)
+    return saida[:k]
+
+
+def recuperar(pergunta: str, expandido: bool = False, consulta: str | None = None) -> list:
+    """Trechos internos seguidos dos trechos mais próximos do MedQuAD, quando esse índice existe.
+
+    `consulta` é a pergunta reescrita em termos clínicos (nó retrieve_documents). Quando vem, as duas buscas são
+    intercaladas: a reescrita acha o protocolo que a pergunta descreve com palavras do dia a dia, e a original
+    continua achando o que ela nomeia (POP, laudo, receita). O tipo de busca segue a pergunta original, porque a
+    reescrita pode perder palavras como "laudo" ou "receita".
+    Medido no protocolo esperado entre os 6 primeiros trechos: conjunto de ajuste (36) de 28 para 36; conjunto
+    separado, não usado no ajuste (data/avaliacao/perguntas_rag_holdout.jsonl, 18), de 11 para 16.
+    """
+    vs = carregar_vectorstore()
+    por_protocolo = not PADRAO_NAO_PROTOCOLO.search(pergunta)
+    docs = _buscar_internos(vs, pergunta, por_protocolo, expandido)
+    if consulta and consulta.strip() and consulta.strip() != pergunta.strip():
+        k = PARAMS_EXPANDIDO["k"] if expandido else PARAMS_PADRAO["k"]
+        docs = _intercalar(_buscar_internos(vs, consulta, por_protocolo, expandido), docs, k)
     vs_medquad = carregar_medquad()
     if vs_medquad is not None:
         docs += vs_medquad.similarity_search(pergunta, k=K_MEDQUAD * (2 if expandido else 1))

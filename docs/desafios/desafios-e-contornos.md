@@ -52,7 +52,17 @@ Duas mudanças resolveram esse caso. O índice descarta trechos repetidos, e tod
 
 Perguntas escritas como cenário clínico, sem o nome do protocolo, ainda falham em um terço dos casos (recall@6 de 0,667). Restringir a busca aos protocolos subiria esse valor para 0,778, mas quebraria as perguntas sobre POPs, laudos e receitas. Essa restrição não foi aplicada.
 
-Com o filtro de relevância e a busca expandida do assistente, 9 das 36 perguntas de cenário clínico terminaram sem nenhum trecho, e o assistente responderia "Não há base suficiente". Os limiares do filtro ainda não foram revistos.
+Com o filtro de relevância e a busca expandida do assistente, 9 das 36 perguntas de cenário clínico terminaram sem nenhum trecho, e o assistente responderia "Não há base suficiente".
+
+As falhas tinham duas causas. Na maioria, o protocolo certo nem chegava à busca: a pergunta descreve o caso com palavras do dia a dia ("fraqueza de um lado do corpo e fala enrolada") e o protocolo usa o termo técnico ("acidente vascular cerebral"). Nas demais, a busca trazia o protocolo certo, às vezes em 1º lugar, e o filtro de relevância o descartava, porque lia só os primeiros 500 caracteres de cada trecho (em média, os trechos têm 794).
+
+Foram feitas quatro mudanças:
+- antes de buscar, o Claude reescreve a pergunta em termos clínicos, e a busca usa a pergunta original e a reescrita, intercaladas;
+- em perguntas que não pedem POP, laudo, receita ou medicamento, os protocolos vêm na frente dos outros documentos;
+- o filtro lê o trecho inteiro;
+- a confiança passou a ser a melhor nota do filtro, e não a média dos trechos relevantes.
+
+Para medir sem viés, um conjunto separado de 18 perguntas (`data/avaliacao/perguntas_rag_holdout.jsonl`) foi escrito antes dos ajustes e não foi usado em nenhuma escolha. Nele, as perguntas com contexto passaram de 15 para 18, e o protocolo certo passou a chegar ao modelo em 17 de 18 (antes, 11). No conjunto de 36 usado nos ajustes, foram 35 com contexto e o protocolo certo em 33. As 18 perguntas foram escritas pelo autor do projeto e não passaram por revisão médica; o conjunto é pequeno, e o resultado vale como indicação, não como medida final.
 
 ## 7. Métrica de recall estava inflada
 
@@ -81,6 +91,12 @@ A taxa de fonte válida compara a fonte citada com o doc_id do próprio exemplo 
 No segundo modelo, a taxa foi de 0,209 no fine-tuned e 0,224 no base na primeira comparação, sem penalidade de repetição, e de 0,239 e 0,224 com a penalidade (item 19). Nos dois casos, os intervalos de confiança se sobrepõem.
 
 Por isso foi criada uma segunda medida (`src/avaliacao/avaliar_fonte_rag.py`). As 36 perguntas de cenário clínico passam pela busca do assistente, e os dois modelos recebem o mesmo contexto. Das 27 perguntas que terminaram com contexto, o protocolo esperado estava nele em 21. O fine-tuned citou o protocolo esperado nessas 21 vezes; o base, em 19. Nenhum dos dois citou fonte fora do contexto. Com 27 perguntas, a diferença entre os modelos não é conclusiva.
+
+Depois das mudanças na busca (item 6), o modelo também passou a receber só os trechos com nota até 2 pontos abaixo da melhor. Antes, recebia até quatro trechos relevantes, às vezes de protocolos diferentes, e às vezes citava o vizinho: numa pergunta sobre sepse, com os protocolos de sepse e de pneumonia no contexto, citou o de pneumonia.
+
+No conjunto separado de 18 perguntas, o fine-tuned passou a citar o protocolo certo em 17 (antes, 11) e o base em 14 (antes, 10). No conjunto de ajuste, foram 32 e 29 de 36. Nenhum dos dois citou documento fora do contexto.
+
+O G7 também passou a olhar o corpo do texto, e não só a linha "Fonte:". Se o modelo cita no texto um documento que a busca não trouxe, a resposta vai para revisão humana. Nas respostas das duas medições, isso não aconteceu nenhuma vez.
 
 ## 11. Curva de loss sem pontos de validação
 
@@ -153,6 +169,8 @@ O assistente também não definia limite de saída nem penalidade ao chamar o mo
 A comparação foi refeita com essas opções nos dois modelos. Nenhuma resposta parou no limite, e as 67 do fine-tuned têm `Fonte:`. Em relação à primeira comparação, sem penalidade, o BLEU do fine-tuned foi de 5,32 para 15,68 e o F1 de 0,273 para 0,314; o base foi de 3,06 para 3,77 e de 0,214 para 0,243. BLEU, F1, taxa de `Fonte:` e palavra proibida passaram a ter intervalos de confiança separados entre os dois modelos.
 
 A penalidade parece ter custo. Nas 45 respostas que já terminavam sem ela, o F1 médio do fine-tuned caiu de 0,372 para 0,324 nesta execução. O ganho geral vem das 22 respostas que entravam em loop (F1 de 0,069 para 0,294). As duas comparações rodaram sem semente fixa, e parte da diferença pode ser variação entre execuções.
+
+Para checar, a penalidade 1,10 foi comparada com a 1,15 no fine-tuned, nas 67 perguntas, com três sementes cada. Ficaram empatadas: F1 0,327 contra 0,318, BLEU 16,6 contra 15,4, entre 0 e 1 resposta cortada por execução nas duas. A 1,15 foi mantida. O Ollama não repete a mesma resposta com a mesma semente (duas chamadas iguais divergiram por volta do 70º token), por isso a comparação usou a média de três sementes.
 
 ## 20. Rascunhos de conduta com erro clínico
 

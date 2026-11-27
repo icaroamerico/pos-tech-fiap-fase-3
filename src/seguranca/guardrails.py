@@ -103,6 +103,7 @@ def pede_conduta(pergunta: str | None) -> bool:
 # --- G7: linhas de fonte escritas pelo modelo (substituídas pelas fontes do estado) ---
 PADRAO_LINHA_FONTE = re.compile(r"^\s*\**fontes?\**\s*:.*$", re.IGNORECASE | re.MULTILINE)
 PADRAO_ID_FONTE = re.compile(r"\b(?:PROT|POP|LAUDO|REC)-[A-Z]*-?\d{3}\b|https?://\S+|prontuario:[^\s;]+")
+PADRAO_ID_DOCUMENTO = re.compile(r"\b(?:PROT|POP|LAUDO|REC)-[A-Z]*-?\d{3}\b")  # só documentos internos
 
 SEM_BASE = "Não há base suficiente nos protocolos internos ou no prontuário para responder com segurança."
 
@@ -145,11 +146,18 @@ def aplicar_saida(texto: str, sources: list[str], intencao: str | None, nomes_pi
     """
     resultados: list[dict] = []
 
-    # G7 (parte 1): remove as linhas "Fonte:" do modelo e registra fontes inventadas.
+    # G7 (parte 1): fontes que o modelo citou e que não estão no estado, tanto na linha "Fonte:" quanto no corpo
+    # do texto ("conforme o PROT-PNEU-003..."). Citar no corpo um documento que a busca não trouxe indica que o
+    # modelo usou outro protocolo de memória; a linha "Fonte:" é trocada pelas fontes do estado, mas o corpo não,
+    # então a resposta vai para revisão humana.
     citadas = extrair_fontes_citadas(texto)
-    inventadas = [c for c in citadas if not any(c in s or s in c for s in sources)]
+    no_corpo = {m.group(0) for m in PADRAO_ID_DOCUMENTO.finditer(PADRAO_LINHA_FONTE.sub("", texto))}
+    inventadas = sorted({c for c in [*citadas, *no_corpo] if not any(c in s or s in c for s in sources)})
+    inventadas_no_corpo = [c for c in inventadas if c in no_corpo]
     texto = PADRAO_LINHA_FONTE.sub("", texto).strip()
-    resultados.append(_r("G7_fonte_alucinada", not inventadas, f"citadas fora do estado: {inventadas}" if inventadas else ""))
+    resultados.append(_r("G7_fonte_alucinada", not inventadas,
+                         f"citadas fora do estado: {inventadas}"
+                         + (f" (no texto: {inventadas_no_corpo})" if inventadas_no_corpo else "") if inventadas else ""))
 
     # G4: PII.
     pii = contar_pii(texto, nomes_pii)
@@ -174,6 +182,10 @@ def aplicar_saida(texto: str, sources: list[str], intencao: str | None, nomes_pi
     ) if ativo]
     requer_revisao = bool(motivos)
     resultados.append(_r("G6", not requer_revisao, f"revisão obrigatória ({'; '.join(motivos)})" if motivos else ""))
+
+    # G7: documento fora do estado citado no corpo do texto -> revisão humana (o texto pode vir de outro protocolo).
+    if inventadas_no_corpo and sources:
+        requer_revisao = True
 
     # G10: conflito alergia x medicação citada.
     conflitos = conflitos_alergia(alergias_paciente or [], texto)

@@ -62,6 +62,17 @@ PROMPT_CLASSIFICADOR = PromptTemplate.from_template(
     "Pergunta: {pergunta}"
 )
 
+# Reescrita da pergunta para a busca (nó retrieve_documents). O médico descreve o caso com palavras do dia a dia
+# ("fraqueza de um lado do corpo, fala enrolada"); o protocolo usa o termo técnico ("acidente vascular cerebral").
+# A consulta reescrita é buscada junto com a pergunta original.
+PROMPT_REESCRITA_BUSCA = PromptTemplate.from_template(
+    "Reescreva a pergunta abaixo como uma consulta de busca em protocolos clínicos de um hospital.\n"
+    "Use termos médicos técnicos em português: o nome provável da condição clínica e os achados principais.\n"
+    "Não responda à pergunta e não cite códigos de documento. Responda só com a consulta, em uma linha, "
+    "com no máximo 20 palavras.\n\n"
+    "Pergunta: {pergunta}"
+)
+
 # Filtro de relevância em lote (variação da LangGraph Aula 03, uma chamada para todos os trechos).
 PROMPT_FILTRO_RELEVANCIA = PromptTemplate.from_template(
     "Avalie se cada trecho é relevante para responder à pergunta. Dê nota de 0 a 10.\n"

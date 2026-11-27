@@ -49,6 +49,7 @@ class EstadoAssistente(TypedDict, total=False):
     fonte_paciente: str | None
     alergias_paciente: list[str]
     # RAG (mesmas chaves de src/rag/nos_rag.EstadoRAG)
+    consulta_busca: str | None       # pergunta reescrita em termos clínicos para a busca
     raw_documents: list[Document]
     filtered_documents: list[Document]
     confidence_score: float
