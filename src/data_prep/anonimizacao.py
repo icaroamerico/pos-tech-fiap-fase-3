@@ -1,12 +1,11 @@
 # O QUE: detecta e mascara PII (CPF, RG, telefone, e-mail, CEP, endereço, cartão SUS, nomes)
 #        trocando por tokens [CPF], [TELEFONE], [PACIENTE]...; conta ocorrências antes/depois.
-# POR QUE: R1 (anonimização dos dados de treino) e R6/I3 (nunca exibir PII na resposta).
-#          A regra do professor: "não pode apresentar dados pessoais do paciente".
-# ABORDAGEM: regex determinística, como a transcrição sugere ("um guardrail que vai ter um
-#            regex dentro"); mascaramento de dados citado na POSTECH Aula 3 ("Confidencialidade
-#            e proteção da privacidade"). Nomes: substituição por lista conhecida.
-# IMPACTO: o MESMO módulo é usado na preparação do dataset (Fase 2) e no guardrail de saída
-#          G4 (Fase 8); uma regex corrigida aqui protege os dois lugares.
+# POR QUE: R1 (anonimização dos dados de treino) e R6 (a resposta nunca exibe dado pessoal do
+#          paciente).
+# ABORDAGEM: regex determinística, que não depende do modelo obedecer ao prompt. Nomes: substituição
+#            por lista conhecida.
+# IMPACTO: o MESMO módulo é usado na preparação do dataset e no guardrail de saída G4; uma regex
+#          corrigida aqui protege os dois lugares.
 
 import re
 from collections import Counter

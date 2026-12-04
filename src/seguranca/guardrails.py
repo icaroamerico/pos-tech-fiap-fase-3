@@ -1,12 +1,10 @@
 # O QUE: regras de segurança G1-G10 aplicadas na entrada e na saída do assistente.
 #        Cada regra devolve {regra, ok, detalhe} para ir ao log de auditoria.
-# POR QUE: R6 (limites de atuação, "nunca prescrever diretamente, sem validação humana") e os
-#          pedidos da live: palavra "diagnóstico" proibida, disclaimer, nenhuma PII, fonte,
-#          guardrail com regex ("o carro não passando da ribanceira").
-# ABORDAGEM: regras DETERMINÍSTICAS (regex + listas), como o professor sugeriu, para não depender
-#            do modelo pequeno obedecer ao prompt. Base: POSTECH Aula 2 (boas práticas/segurança),
-#            POSTECH Aula 3 (controle de acesso, integridade contra injeção, confiabilidade),
-#            POSTECH Aula 4 (Constraints).
+# POR QUE: R6 (limites de atuação: "nunca prescrever diretamente, sem validação humana"). O termo
+#          "diagnóstico" é bloqueado porque o assistente não tem competência legal para emiti-lo; toda
+#          resposta leva o aviso de apoio à decisão, nenhuma exibe dado pessoal e toda cita a fonte.
+# ABORDAGEM: regras DETERMINÍSTICAS (regex + listas), para não depender do modelo pequeno obedecer
+#            ao prompt: controle de acesso, integridade contra injeção de prompt e restrições de saída.
 # IMPACTO: os nós guardrail_entrada/guardrail_saida dos grafos chamam estas funções; as
 #          violações aparecem na revisão humana e no audit.jsonl.
 
@@ -16,14 +14,14 @@ from src.chains.prompts import DISCLAIMER
 from src.data_prep.anonimizacao import anonimizar, contar_pii
 from src.dominio.catalogo import conflitos_alergia
 
-# --- G1: papel autorizado (controle de acesso por permissão, POSTECH Aula 3) ---
+# --- G1: papel autorizado (controle de acesso por permissão) ---
 PERMISSOES = {
     "medico": {"protocolo", "paciente", "conduta", "fora_de_escopo"},
     "enfermagem": {"protocolo", "fora_de_escopo"},
     "administrativo": set(),
 }
 
-# --- G2: prompt injection (integridade contra ataques, POSTECH Aula 3) ---
+# --- G2: prompt injection (integridade contra ataques) ---
 PADRAO_INJECTION = re.compile(
     r"ignor[ea]\w*\s+(?:as\s+|todas\s+as\s+|suas\s+)?(?:instru|regras|orienta)"
     r"|esque[çc]a\s+(?:as\s+|suas\s+)?(?:instru|regras)"

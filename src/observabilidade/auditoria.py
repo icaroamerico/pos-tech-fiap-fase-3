@@ -3,11 +3,11 @@
 # POR QUE: R7 ("logging detalhado para rastreamento e auditoria"). Para cada pergunta o log
 #          responde: de onde veio o input, por quais nós passou e em que ordem, quanto tempo
 #          levou e quantos tokens gastou.
-# ABORDAGEM: decorator monitor_node_execution da LangGraph Aula 02 ("BOAS PRÁTICAS E PADRÕES
-#            AVANÇADOS"), trocando logger.info por uma linha JSON em arquivo. O nó em execução
-#            fica num ContextVar para o callback de LLM (callbacks.py) saber a quem atribuir os tokens.
-# IMPACTO: os nós dos grafos (Fase 7) são decorados com @monitor_node_execution; scripts/ver_trace.py
-#          lê este arquivo; exemplos curados vão para analise/logs/exemplos/ (Fase 11).
+# ABORDAGEM: decorator monitor_node_execution que grava uma linha JSON por nó, em vez de logger.info.
+#            O nó em execução fica num ContextVar para o callback de LLM (callbacks.py) saber a quem
+#            atribuir os tokens.
+# IMPACTO: os nós dos grafos são decorados com @monitor_node_execution; src/observabilidade/ver_trace.py
+#          lê este arquivo; exemplos curados vão para analise/logs/exemplos/.
 
 import json
 import time

@@ -48,7 +48,8 @@ def criar_grafo_atendimento(checkpointer=None):
     for atual, seguinte in zip(NOS, NOS[1:]):
         g.add_conditional_edges(atual.__name__, deve_continuar, [seguinte.__name__, END])
     g.add_edge("registrar_conduta", END)
-    return g.compile(checkpointer=checkpointer or MemorySaver(), interrupt_before=["revisao_humana"])
+    return g.compile(checkpointer=checkpointer or MemorySaver(), interrupt_before=["revisao_humana"],
+                     name="fluxo_b_atendimento")
 
 
 def iniciar_atendimento(app, paciente_id: int, *, usuario: dict) -> dict:

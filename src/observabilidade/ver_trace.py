@@ -1,9 +1,8 @@
 # O QUE: imprime a linha do tempo de um trace do audit.jsonl (nós em ordem, tempo, modelo,
 #        tokens, fontes, guardrails, decisão humana e resumo).
-# POR QUE: R7 + item "logs e validação das respostas" do vídeo: mostrar o rastreamento de
-#          uma pergunta de forma legível.
+# POR QUE: R7: mostrar o rastreamento de uma pergunta de forma legível.
 # ABORDAGEM: leitura do JSONL gerado por src/observabilidade/auditoria.py; sem dependências.
-# IMPACTO: usado no roteiro de demo (Fase 12) e para depurar os grafos.
+# IMPACTO: usado pela CLI (/trace), na demonstração e para depurar os grafos.
 #
 # Uso: python -m src.observabilidade.ver_trace [trace_id]      (sem argumento: último trace)
 

@@ -1,10 +1,10 @@
 # Diário do fine-tuning
 
-Uma linha por execução do `notebooks/01_fine_tuning_qlora.ipynb`. Erros entram com o texto exato da mensagem. Serve de insumo para a seção de dificuldades do relatório técnico. A tabela fica no fim do arquivo porque `notebooks/00_orquestracao.ipynb` acrescenta uma linha a cada execução.
+Uma linha por execução do `notebooks/ec2/treino_qlora.ipynb`. Erros entram com o texto exato da mensagem. Serve de insumo para a seção de dificuldades do relatório técnico. A tabela fica no fim do arquivo porque `notebooks/02_treino_ec2.ipynb` acrescenta uma linha a cada execução. A cópia executada de cada rodada fica em `analise/relatorios/<execucao>/notebook_treino.ipynb`; as rodadas anteriores à v2 foram para `_historico/relatorios/<execucao>/`.
 
 ## Por que houve um segundo treino (v2)
 
-O dataset da v1 tinha três problemas, descritos em `docs/desafios/desafios-e-contornos.md` (itens 13 a 15). POPs, laudos e receitas saíram com texto idêntico. As receitas tinham texto de conversa do modelo. E 256 dos 400 pares do MedQuAD tinham se perdido. Os dados foram gerados de novo e o treino foi refeito com estas mudanças:
+O dataset da v1 tinha três problemas, descritos em `docs/documentos-entregaveis/05-decisoes-e-dificuldades.md` (seção "Os dados tiveram de ser gerados duas vezes"). POPs, laudos e receitas saíram com texto idêntico. As receitas tinham texto de conversa do modelo. E 256 dos 400 pares do MedQuAD tinham se perdido. Os dados foram gerados de novo e o treino foi refeito com estas mudanças:
 
 - `max_seq_len` de 1024 para 2048, porque exemplos com contexto de paciente eram cortados antes da linha `Fonte:`;
 - `eval_steps` de 100 para 10, para a curva de validação ter pontos;

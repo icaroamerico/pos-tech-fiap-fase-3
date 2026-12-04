@@ -3,7 +3,7 @@
 # POR QUE: R1/R4/R6. Dados sintéticos, alertas, guardrail G10 e prompts de geração precisam
 #          falar a MESMA língua (ex.: o paciente alérgico a penicilina da demo tem de conflitar
 #          com a "amoxicilina" que o protocolo de sinusite cita).
-# ABORDAGEM: constantes Python simples [fora das aulas: fonte única de verdade do domínio].
+# ABORDAGEM: constantes Python simples, fonte única de verdade do domínio.
 # IMPACTO: gerar_estruturados.py, gerar_sinteticos.py, consultas.py, guardrails.py e o
 #          agente de alertas importam daqui; mudar um nome aqui muda em todo o sistema.
 

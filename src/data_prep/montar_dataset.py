@@ -4,9 +4,9 @@
 #          e o formato do turno do usuário é o mesmo do PROMPT_GERACAO; senão o modelo aprende um
 #          formato que não recebe em produção.
 # ABORDAGEM: o texto do system e do turno com contexto vem de src/chains/prompts.py (nunca copiado).
-#            Split feito dentro de cada tipo para manter a proporção de documentos em cada conjunto
-#            [fora das aulas: split estratificado é prática de avaliação de ML, não de LangChain].
-# IMPACTO: data/processed/{train,val,test}.jsonl são lidos pelo notebook de fine-tuning (Fase 3);
+#            Split estratificado: feito dentro de cada tipo para manter a proporção de documentos em
+#            cada conjunto.
+# IMPACTO: data/processed/{train,val,test}.jsonl são lidos pelo notebook de fine-tuning;
 #          data/amostras/ recebe a amostra versionada no git.
 
 import json

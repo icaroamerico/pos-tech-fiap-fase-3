@@ -1,5 +1,5 @@
 # O QUE: testa a detecção/mascaramento de PII contra dados REAIS da Faker (não strings escolhidas à mão).
-# POR QUE: aceite da Fase 2 ("PII depois = 0") e do guardrail G4 dependem dessas regex.
+# POR QUE: o relatório de anonimização ("PII depois = 0") e o guardrail G4 dependem dessas regex.
 # ABORDAGEM: 500 valores de cada tipo, gerados com seed fixa; + casos de falso positivo clínico.
 # IMPACTO: se a Faker ou a regex mudar, o teste quebra antes de o relatório mentir.
 

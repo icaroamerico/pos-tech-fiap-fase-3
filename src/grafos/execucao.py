@@ -11,6 +11,7 @@
 
 from datetime import datetime
 
+from src.observabilidade import langsmith_rastreio
 from src.observabilidade.auditoria import finalizar_trace
 from src.seguranca.revisao_humana import validar_decisao
 
@@ -19,6 +20,16 @@ NO_REVISAO = "revisao_humana"
 
 def config_thread(thread_id: str) -> dict:
     return {"configurable": {"thread_id": thread_id}}
+
+
+def _invocar(app, entrada, cfg: dict, trace_id: str) -> None:
+    """app.invoke com o tracer do LangSmith quando ligado (só aqui; get_state/update_state ficam sem)."""
+    cfg = langsmith_rastreio.anexar(cfg, nome=app.get_name(), trace_id=trace_id,
+                                     thread_id=cfg["configurable"]["thread_id"])
+    try:
+        app.invoke(entrada, cfg)
+    finally:
+        langsmith_rastreio.descarregar()
 
 
 def pausado(app, thread_id: str) -> bool:
@@ -46,7 +57,7 @@ def _falha(trace_id: str, thread_id: str, exc: Exception, decisao: dict | None =
 def executar(app, entrada: dict, *, thread_id: str, trace_id: str) -> dict:
     """Roda o grafo com a entrada. Devolve o estado + "pausado" (+ "resumo_trace" se terminou)."""
     try:
-        app.invoke(entrada, config_thread(thread_id))
+        _invocar(app, entrada, config_thread(thread_id), trace_id)
     except Exception as exc:  # o nó que falhou já gravou o evento de erro no audit.jsonl
         return _falha(trace_id, thread_id, exc)
     return _resultado(app, thread_id, trace_id)
@@ -69,7 +80,7 @@ def retomar_com_decisao(app, *, thread_id: str, acao: str, revisor_id: int, text
     trace_id = snap.values["trace_id"]
     app.update_state(cfg, {"decisao_humana": decisao, "verificada_por_humano": True})
     try:
-        app.invoke(None, cfg)
+        _invocar(app, None, cfg, trace_id)
     except Exception as exc:
         return _falha(trace_id, thread_id, exc, decisao)
     return _resultado(app, thread_id, trace_id)

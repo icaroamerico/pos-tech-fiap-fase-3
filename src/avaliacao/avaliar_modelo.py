@@ -1,10 +1,10 @@
-# O QUE: A/B entre o modelo base e o fine-tuned no split de teste: gera as respostas pelo Ollama do EC2
+# O QUE: A/B entre o modelo base e o fine-tuned no split de teste: gera as respostas pelo Ollama
 #        e calcula BLEU, F1 de tokens, taxa de Fonte: válida e taxa de palavra proibida.
-# POR QUE: Fase 10. O requisito é mostrar se o fine-tuning mudou o comportamento de forma mensurável,
+# POR QUE: o requisito é mostrar se o fine-tuning mudou o comportamento de forma mensurável,
 #          com números reais e não estimados.
 # ABORDAGEM: respostas geradas com o mesmo system e a mesma pergunta do teste; métricas de sobreposição
-#            (sacrebleu corpus BLEU; F1 de tokens no estilo SQuAD) [fora das aulas: F1 de tokens é a
-#            métrica padrão de QA extrativo]. Perplexidade vem do notebook (Fase 3), não é recalculada aqui.
+#            (sacrebleu corpus BLEU; F1 de tokens no estilo SQuAD, métrica padrão de QA extrativo).
+#            A perplexidade vem do notebook de treino e não é recalculada aqui.
 #            Cada resposta é gravada com o motivo de parada do Ollama (done_reason), para separar resposta
 #            cortada pelo limite de tokens de resposta sem fonte; o intervalo de 95% vem de bootstrap.
 #            A quantização de cada modelo é lida do Ollama, para o JSON dizer se a comparação é justa.
@@ -31,7 +31,7 @@ MODELOS = {"base": config.LLM_BASE_MODEL, "finetuned": config.LLM_FINETUNED_MODE
 TIMEOUT_S = 300
 # Mesmas opções do app para os dois modelos (config.OLLAMA_OPCOES, com penalidade de repetição). A primeira
 # comparação da v2 rodou só com temperature 0.2 e num_predict 1024; o resultado dela ficou em
-# analise/relatorios/v2/metricas_modelo_sem_penalidade.json.
+# _historico/relatorios/v2-sem-penalidade/metricas_modelo_sem_penalidade.json.
 OPCOES = dict(config.OLLAMA_OPCOES)
 NUM_PREDICT = OPCOES["num_predict"]
 REAMOSTRAGENS = 1000

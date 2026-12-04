@@ -2,10 +2,10 @@
 #        alergias, registro de alertas e de condutas. Cada retorno traz a FONTE estruturada.
 # POR QUE: R4 (consultar prontuários), R5 (contextualizar com dado ATUAL do paciente) e
 #          explainability (indicar a fonte: "prontuario:pacientes#12; exames#45").
-# ABORDAGEM: padrão da Aula 06 - Criação de Agents: função Python com SQL PARAMETRIZADO cujo
-#            resultado é enviado ao LLM. Também expostas como @tool (padrão LangGraph Aula 04).
+# ABORDAGEM: função Python com SQL PARAMETRIZADO (sem concatenar texto do usuário) cujo resultado
+#            é enviado ao LLM. Também expostas como @tool para os agentes ReAct.
 # IMPACTO: Fluxo A injeta obter_resumo_paciente() no prompt; Fluxo B usa as @tool nos agentes.
-#          PII (nome, CPF, telefone...) nunca sai deste módulo (aceite da Fase 5 e guardrail G4).
+#          PII (nome, CPF, telefone...) nunca sai deste módulo; o guardrail G4 é a segunda barreira.
 
 from datetime import date, datetime
 
@@ -133,7 +133,7 @@ def obter_usuario(usuario_id: int, db=None) -> dict | None:
     return dict(u) if u else None
 
 
-# --- Versões @tool para os agentes ReAct do Fluxo B (padrão LangGraph Aula 04) ---
+# --- Versões @tool para os agentes ReAct do Fluxo B ---
 
 @tool
 def tool_resumo_paciente(paciente_id: int) -> dict:

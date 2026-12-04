@@ -1,7 +1,7 @@
 # O QUE: gera os CSVs sintéticos de dados MUTÁVEIS: pacientes, exames, medicações, alergias,
 #        internações e usuários do sistema.
-# POR QUE: R4/R5 (base estruturada com prontuários e registros) e a liberação do professor:
-#          "a sua base de dados pode ser fake... pode ser sintética".
+# POR QUE: R4/R5 (base estruturada com prontuários e registros). O enunciado aceita dados
+#          sintéticos, e nenhum dado real de paciente pode ser usado.
 # ABORDAGEM: Python puro + GeradorPII (Faker pt_BR) com seed fixa, SEM LLM (custo zero e
 #            reprodutível). Usa o vocabulário de src/dominio/catalogo.py para que exames,
 #            medicações e alergias conversem com os protocolos. Casos de demo são forçados.

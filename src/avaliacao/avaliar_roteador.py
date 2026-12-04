@@ -1,6 +1,6 @@
 # O QUE: mede o classificador de intenção (roteador) contra os rótulos de data/avaliacao/perguntas_avaliacao.jsonl:
 #        precision, recall e F1 por intenção, mais a matriz de confusão.
-# POR QUE: Fase 10. O roteador decide o caminho do grafo (RAG, prontuário ou recusa); erro aqui muda a resposta.
+# POR QUE: o roteador decide o caminho do grafo (RAG, prontuário ou recusa); erro aqui muda a resposta.
 # ABORDAGEM: classification_report do scikit-learn sobre a saída real do roteador em produção (get_llm("roteador")).
 #            Erros de chamada entram como fallback do próprio roteador, e a contagem vai para o JSON.
 # IMPACTO: grava analise/relatorios/metricas_roteador.json.

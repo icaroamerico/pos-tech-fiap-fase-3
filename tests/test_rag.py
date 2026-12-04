@@ -1,5 +1,5 @@
-# O QUE: testa o RAG (Fase 6) com 4 documentos de exemplo escritos à mão (tests/fixtures/documentos).
-# POR QUE: aceite da Fase 6: pergunta de protocolo existente traz o doc_id certo; pergunta fora
+# O QUE: testa o RAG com 4 documentos de exemplo escritos à mão (tests/fixtures/documentos).
+# POR QUE: pergunta de protocolo existente traz o doc_id certo; pergunta fora
 #          da base cai no fallback. Embeddings REAIS (e5 local, grátis); filtro com LLM fake.
 # OBS: a primeira execução baixa o modelo multilingual-e5-small (~470 MB) do Hugging Face.
 

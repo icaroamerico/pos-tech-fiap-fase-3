@@ -1,5 +1,5 @@
-# O QUE: testa a trilha de auditoria (Fase 9) num grafo LangGraph mínimo com LLM fake.
-# POR QUE: aceite da Fase 9: nós em ordem, latência, modelo e tokens no nó de LLM, guardrails,
+# O QUE: testa a trilha de auditoria num grafo LangGraph mínimo com LLM fake.
+# POR QUE: o log precisa ter nós em ordem, latência, modelo e tokens no nó de LLM, guardrails,
 #          decisão humana e pergunta sem PII no log.
 
 from typing import TypedDict

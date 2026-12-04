@@ -1,5 +1,5 @@
 # O QUE: parâmetros da infraestrutura (região, tipo da instância, disco, modelo do Ollama...).
-# POR QUE: concentrar as escolhas da seção 0.5 do plano num só lugar.
+# POR QUE: concentrar as escolhas de infraestrutura num só lugar.
 # ABORDAGEM: valores padrão = decisões já tomadas; sobrescreva via terraform.tfvars se precisar.
 # IMPACTO: main.tf e user_data usam estas variáveis.
 
@@ -40,7 +40,7 @@ variable "ssh_cidr" {
 }
 
 variable "modelo_ollama" {
-  description = "Modelo base baixado no primeiro boot (decisão 1 do plano)."
+  description = "Modelo base baixado no primeiro boot."
   type        = string
   default     = "llama3.2:3b"
 }

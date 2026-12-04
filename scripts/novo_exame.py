@@ -1,7 +1,7 @@
 # O QUE: registra um resultado de exame com data de HOJE (ou conclui um exame pendente).
-# POR QUE: I14 / exemplo do professor: "fiz um exame ontem, tá pronto... tem que ter essa
-#          dinâmica". Mostra que o dado MUTÁVEL chega à resposta sem retreinar o modelo.
-# ABORDAGEM: UPDATE/INSERT parametrizado no SQLite (padrão Aula 06).
+# POR QUE: um exame que fica pronto hoje precisa aparecer na próxima resposta. Mostra que o dado
+#          MUTÁVEL chega à resposta sem retreinar o modelo.
+# ABORDAGEM: UPDATE/INSERT parametrizado no SQLite.
 # IMPACTO: na demo, a mesma pergunta antes e depois deste script muda de resposta.
 #
 # Uso: python scripts/novo_exame.py <paciente_id> <tipo> <valor>

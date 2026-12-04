@@ -1,9 +1,7 @@
 # O QUE: roda os casos de data/avaliacao/casos_guardrail.jsonl contra os guardrails e mede a
 #        taxa de aprovação.
-# POR QUE: R6 + "validação das respostas" (item do vídeo). Prova, com números, que as regras
-#          de segurança funcionam.
-# ABORDAGEM: casos rotulados com o resultado esperado (feedback quantitativo, Aula 01 -
-#            Análise e Otimização de Prompts). Só regras determinísticas: custo zero.
+# POR QUE: R6 e validação das respostas. Prova, com números, que as regras de segurança funcionam.
+# ABORDAGEM: casos rotulados com o resultado esperado. Só regras determinísticas: custo zero.
 # IMPACTO: analise/relatorios/metricas_guardrails.json entra no relatório técnico.
 #
 # Uso: python -m src.avaliacao.avaliar_guardrails

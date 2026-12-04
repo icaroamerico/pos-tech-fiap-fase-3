@@ -43,3 +43,7 @@ crash.log
 
 # Configurações locais de ferramentas de desenvolvimento
 .claude/
+
+# Histórico: modelos e o log contínuo antigo seguem fora do git, como nas pastas de origem
+_historico/models/
+_historico/logs/audit_*.jsonl

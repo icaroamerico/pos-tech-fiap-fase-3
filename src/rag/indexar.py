@@ -1,11 +1,10 @@
 # O QUE: indexa protocolos, POPs e modelos internos (dados IMUTÁVEIS) num índice vetorial FAISS.
 # POR QUE: R5/explainability: a resposta precisa de trechos dos protocolos com doc_id para citar
 #          a fonte; o RAG traz o conteúdo sem depender só da memória do modelo treinado.
-# ABORDAGEM: LangGraph Aula 03 ("Implementando os nós especializados") e POSTECH Aula 3-1
-#            ("Base de dados vetorizada"): TextLoader + RecursiveCharacterTextSplitter(1000, 200)
-#            + FAISS. Embeddings: multilingual-e5-small local (decisão 10) no lugar de
-#            OpenAIEmbeddings; o e5 exige os prefixos "query: " e "passage: ".
-#            aula usa langchain.text_splitter -> equivalente atual langchain_text_splitters.
+# ABORDAGEM: TextLoader + RecursiveCharacterTextSplitter(1000, 200) + FAISS. Embeddings:
+#            multilingual-e5-small local (sem custo por consulta e treinado também em português) no
+#            lugar de OpenAIEmbeddings; o e5 exige os prefixos "query: " e "passage: ". O splitter vem
+#            de langchain_text_splitters (o antigo langchain.text_splitter foi movido).
 # IMPACTO: vectorstore/ é lido por retriever.py e pelos nós do RAG; doc_id vai em metadata.
 #
 # Uso: python -m src.rag.indexar [pasta_de_documentos]

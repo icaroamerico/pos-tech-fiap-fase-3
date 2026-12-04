@@ -1,8 +1,8 @@
-# O QUE: executa as etapas sem custo da Fase 2 na ordem certa: anonimiza os documentos gerados e
+# O QUE: executa as etapas sem custo da preparação de dados na ordem certa: anonimiza os documentos gerados e
 #        gera analise/relatorios/anonimizacao.json (PII antes e depois); cura os pares de perguntas e
 #        respostas e monta o dataset; grava analise/relatorios/curadoria.json.
 # POR QUE: R1 (anonimização e curadoria visíveis e medidas). O relatório "antes e depois" é a evidência
-#          pedida no aceite: o "depois" precisa ser zero.
+#          da anonimização: o "depois" precisa ser zero.
 # ABORDAGEM: anonimizar() e contar_pii() do módulo único de regex (o mesmo que o guardrail G4 usa).
 #            Os nomes gerados vêm dos .json de data/raw/documentos/, porque regex não acha nomes sem lista.
 # IMPACTO: data/synthetic/documentos/ (documentos anonimizados, usados pelo RAG) e data/processed/*.jsonl.

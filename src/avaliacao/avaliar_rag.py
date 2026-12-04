@@ -1,14 +1,14 @@
 # O QUE: mede a qualidade da recuperação do RAG: para cada protocolo do catálogo, faz perguntas sobre o
 #        tema e verifica se o doc_id correto aparece entre os k primeiros trechos recuperados.
 # POR QUE: R5 (contextualizar a resposta com a base interna) e explainability: se o protocolo certo não
-#          é recuperado, a resposta cai no fallback ou usa fonte errada. É a métrica de recall da Fase 6.
+#          é recuperado, a resposta cai no fallback ou usa fonte errada.
 # ABORDAGEM: dois conjuntos de perguntas, sem LLM pago. (1) "titulo": modelo fixo a partir do título do
 #            catálogo, com alta sobreposição de palavras com o documento (limite superior). (2) "sintoma":
 #            data/avaliacao/perguntas_rag.jsonl, cenários clínicos escritos sem o título do protocolo
 #            (ex.: "aperto no peito" para o protocolo de dor torácica), mais próximos de uma pergunta real.
-#            Métricas recall@k e MRR com o retriever de produção (MMR k=6 e k=10)
-#            [fora das aulas: recall@k e MRR são métricas padrão de recuperação de informação]
-# IMPACTO: grava analise/relatorios/rag.json; a Fase 10 usa esse arquivo no relatório final.
+#            Métricas recall@k e MRR (padrão em recuperação de informação) com o retriever de produção
+#            (MMR k=6 e k=10).
+# IMPACTO: grava analise/relatorios/rag.json, usado na análise de resultados.
 
 import json
 from collections import defaultdict
@@ -16,7 +16,6 @@ from statistics import mean
 
 import config
 from src.dominio.catalogo import PROTOCOLOS
-from src.rag.retriever import carregar_vectorstore
 
 SAIDA = config.RAIZ / "analise" / "relatorios" / "rag.json"
 PERGUNTAS_SINTOMA = config.RAIZ / "data" / "avaliacao" / "perguntas_rag.jsonl"
@@ -63,12 +62,14 @@ def avaliar(recuperar, k: int, lista: list[dict] | None = None) -> dict:
 
 
 def recuperador_producao(expandido: bool = False):
-    from src.rag.retriever import criar_retriever
-    vs = carregar_vectorstore()
-    retriever = criar_retriever(vs, expandido=expandido)
+    """Busca do assistente (src.rag.retriever.recuperar), sem a reescrita da pergunta, que chama o Claude.
+
+    Com a reescrita, a medida fica em src/avaliacao/avaliar_fonte_rag.py.
+    """
+    from src.rag.retriever import recuperar
 
     def _r(pergunta: str) -> list[str]:
-        return [d.metadata.get("doc_id") for d in retriever.invoke(pergunta)]
+        return [d.metadata.get("doc_id") for d in recuperar(pergunta, expandido=expandido)]
     return _r
 
 

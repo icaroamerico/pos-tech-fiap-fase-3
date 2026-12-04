@@ -1,7 +1,8 @@
 # O QUE: provisiona o servidor do LLM: EC2 com GPU T4 + security group (só SSH do seu IP)
 #        + alarme que desliga a instância ociosa. O Ollama é instalado no primeiro boot.
-# POR QUE: R3 (servir a LLM customizada). O Mac de 8 GB era lento demais para o Ollama.
-# ABORDAGEM: [fora das aulas: Terraform]. Cria e destrói; o liga/desliga do dia a dia
+# POR QUE: o treino QLoRA precisa de GPU NVIDIA (CUDA), que o Mac não tem; a mesma instância serviu
+#          o Ollama nos testes (o Mac de 8 GB era lento para as avaliações longas).
+# ABORDAGEM: Terraform (infraestrutura como código). Cria e destrói; o liga/desliga do dia a dia
 #            continua no scripts/ec2.sh (AWS CLI). A porta 11434 do Ollama NUNCA é aberta:
 #            o acesso é por túnel SSH (scripts/ec2.sh tunnel).
 # IMPACTO: depois do apply, config.OLLAMA_BASE_URL (localhost:11435 via túnel) passa a responder.

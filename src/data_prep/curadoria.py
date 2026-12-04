@@ -1,10 +1,10 @@
 # O QUE: filtra os exemplos de treino: deduplica, descarta respostas vazias, incoerentes ou fora do
 #        tamanho, troca "diagnóstico" e variações por termos permitidos e garante a linha "Fonte:".
-# POR QUE: R1 (curadoria) e R5/I1/I7: a regra do professor proíbe "diagnóstico" nas respostas, e
-#          o modelo precisa aprender a citar a fonte no fim de toda resposta-alvo.
+# POR QUE: R1 (curadoria) e R5: o termo "diagnóstico" é bloqueado porque o assistente não tem
+#          competência legal para emiti-lo, e o modelo precisa aprender a citar a fonte no fim de toda
+#          resposta-alvo.
 # ABORDAGEM: regras determinísticas e um relatório com a contagem por motivo. Tamanho medido em
-#            palavras (aproximação do número de tokens; o tokenizer real só existe no EC2) [fora das
-#            aulas: a lista de palavras é um proxy barato para o filtro de tamanho].
+#            palavras, um proxy barato do número de tokens (o tokenizer real só existe no EC2).
 # IMPACTO: gera analise/relatorios/curadoria.json e a lista de exemplos que montar_dataset.py usa.
 
 import hashlib

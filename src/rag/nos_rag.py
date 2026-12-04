@@ -2,11 +2,10 @@
 #        (busca expandida | montar contexto | fallback) + o subgrafo que os liga.
 # POR QUE: R5 + explainability: o contexto entregue ao modelo leva o doc_id de cada trecho e a
 #          lista de fontes que o guardrail G7 usa para validar a citação.
-# ABORDAGEM: RAGNodes da LangGraph Aula 03 (retrieve_documents, filter_and_rank com nota de
-#            relevância, generate_context) e confidence_router (>0,8 gera; >0,5 expande; senão
-#            fallback). Diferença [fora das aulas: os trechos são avaliados numa ÚNICA chamada
-#            com saída JSON, em vez de uma chamada por trecho, para reduzir latência e custo].
-# IMPACTO: o Fluxo A (Fase 7) reusa estes nós; criar_grafo_rag() existe para testar o RAG isolado.
+# ABORDAGEM: nós retrieve_documents, filter_and_rank (nota de relevância), generate_context e
+#            confidence_router (>0,8 gera; >0,5 expande; senão fallback). Os trechos são avaliados numa
+#            ÚNICA chamada com saída JSON, em vez de uma chamada por trecho, para reduzir latência e custo.
+# IMPACTO: o Fluxo A reusa estes nós; criar_grafo_rag() existe para testar o RAG isolado.
 
 from typing import TypedDict
 
@@ -81,7 +80,7 @@ def filter_and_rank(state: dict) -> dict:
     cadeia = PROMPT_FILTRO_RELEVANCIA | get_llm("filtro") | JsonOutputParser()
     try:
         avaliacoes = cadeia.invoke({"pergunta": state["pergunta"], "trechos": trechos})
-    except Exception as exc:  # fallback da aula: mantém os 3 primeiros com confiança média
+    except Exception as exc:  # fallback: mantém os 3 primeiros com confiança média
         return {"filtered_documents": docs[:3], "confidence_score": 0.5,
                 "historico_decisoes": _hist(state, f"RAG: falha no filtro ({type(exc).__name__}); usando 3 primeiros")}
     pares = [(docs[a["trecho"] - 1], a.get("nota", 5)) for a in avaliacoes
@@ -133,7 +132,7 @@ def fallback(state: dict) -> dict:
 
 
 def criar_grafo_rag():
-    """Subgrafo do RAG (mesma estrutura do create_rag_graph da LangGraph Aula 03, sem a geração final)."""
+    """Subgrafo do RAG (recuperar, filtrar, rotear e montar o contexto, sem a geração final)."""
     g = StateGraph(EstadoRAG)
     for no in (retrieve_documents, filter_and_rank, expand_search, generate_context, fallback):
         g.add_node(no.__name__, no)

@@ -1,6 +1,6 @@
 # O QUE: versões do Terraform e dos providers.
 # POR QUE: reprodutibilidade (R9); o .terraform.lock.hcl gerado no init fixa as versões exatas.
-# ABORDAGEM: [fora das aulas: infraestrutura como código para o servidor do Ollama na AWS]
+# ABORDAGEM: infraestrutura como código para a instância com GPU na AWS.
 # IMPACTO: `terraform init` baixa sempre as mesmas versões dos providers.
 
 terraform {

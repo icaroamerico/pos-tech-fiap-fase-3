@@ -1,7 +1,7 @@
 #!/bin/bash
 # O QUE: roda UMA vez, no primeiro boot da instância (cloud-init).
-# POR QUE: deixar o Ollama pronto sem passos manuais (Fase 1, passo 7 do plano).
-# ABORDAGEM: [fora das aulas: user_data do EC2]. O Ollama fica escutando só em 127.0.0.1:11434
+# POR QUE: deixar o Ollama pronto sem passos manuais.
+# ABORDAGEM: user_data do EC2 (cloud-init). O Ollama fica escutando só em 127.0.0.1:11434
 #            (padrão do instalador); o acesso externo é sempre por túnel SSH.
 # IMPACTO: ao terminar, `ollama list` na instância mostra ${modelo_ollama}.
 # Log: /var/log/user-data.log  |  Fim: /var/lib/cloud/instance/ollama-pronto

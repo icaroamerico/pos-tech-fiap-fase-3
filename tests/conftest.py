@@ -13,6 +13,7 @@ os.environ["LLM_MODO"] = "fake"
 import config  # noqa: E402  (lê o .env; depois limpamos as chaves)
 
 config.LLM_MODO = "fake"
+config.LANGSMITH_ATIVO = False  # rastreio só nos testes que injetam uma sessão HTTP falsa
 for var in ("ANTHROPIC_API_KEY", "ANTHROPIC_BASE_URL", "ANTHROPIC_CUSTOM_HEADERS", "OPENAI_API_KEY"):
     os.environ.pop(var, None)
 

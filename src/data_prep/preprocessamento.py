@@ -3,8 +3,8 @@
 # POR QUE: R1 (preprocessing dos dados de treino). Texto sujo gera exemplos duplicados e
 #          unidades escritas de três formas ("mg/dl", "mg/dL", "MG/DL") que o modelo aprende como
 #          coisas diferentes.
-# ABORDAGEM: BeautifulSoup só quando há marcação HTML [fora das aulas: remoção de HTML de textos
-#            baixados do MedQuAD]; regex para o resto; tabela fixa de unidades.
+# ABORDAGEM: BeautifulSoup só quando há marcação HTML (textos baixados do MedQuAD); regex para o
+#            resto; tabela fixa de unidades.
 # IMPACTO: a saída alimenta curadoria.py; o mesmo texto limpo é o que vira texto de treino.
 
 import re

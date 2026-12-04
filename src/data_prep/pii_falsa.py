@@ -2,7 +2,7 @@
 #        em formatos padronizados.
 # POR QUE: R1 (anonimização). Para medir a anonimização é preciso inserir PII de propósito e
 #          saber exatamente quanta foi inserida (contagem "antes" exata).
-# ABORDAGEM: Faker("pt_BR") com seed fixa [fora das aulas: gerador de dados falsos brasileiros].
+# ABORDAGEM: Faker("pt_BR") com seed fixa (gerador de dados falsos brasileiros).
 #            Os formatos são fixados aqui porque a Faker mistura vários (ex.: "Vereda X, 12"),
 #            o que tornaria a regex de detecção imprevisível.
 # IMPACTO: usado por gerar_estruturados.py (pacientes.csv) e para preencher os marcadores

@@ -1,12 +1,12 @@
-# O QUE: fábrica única de LLMs por PAPEL: "resposta" (modelo do hospital no Ollama do EC2),
+# O QUE: fábrica única de LLMs por PAPEL: "resposta" (modelo do hospital no Ollama),
 #        "roteador"/"filtro"/"alerta" (Claude Haiku) e "geracao" (Claude Haiku, dados sintéticos).
 #        Com LLM_MODO=fake devolve um modelo roteirizado, sem rede e sem custo.
 # POR QUE: R3 (pipeline que integra a LLM customizada) e o requisito de que a resposta clínica
 #          venha SEMPRE do modelo fine-tuned quando ativo (USE_FINETUNED).
-# ABORDAGEM: trocar de provedor no LangChain é trocar a classe do chat model (Aula 05 -
-#            Integração com LLM); aula usa langchain_community.llms.Ollama -> equivalente atual
-#            langchain_ollama.ChatOllama (servido no EC2 via base_url). Claude via
-#            langchain_anthropic, SEM temperature/top_p/top_k (os modelos atuais rejeitam).
+# ABORDAGEM: trocar de provedor no LangChain é trocar a classe do chat model.
+#            langchain_ollama.ChatOllama (endereço em OLLAMA_BASE_URL) no lugar do antigo
+#            langchain_community.llms.Ollama. Claude via langchain_anthropic, SEM temperature/top_p/top_k
+#            (os modelos atuais rejeitam).
 # IMPACTO: todo nó chama get_llm(papel); o callback de auditoria vai anexado em todos.
 
 import json

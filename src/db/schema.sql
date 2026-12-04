@@ -1,6 +1,6 @@
 -- O QUE: esquema do banco relacional de prontuários e registros (dados MUTÁVEIS).
 -- POR QUE: R4 ("consultas em base de dados estruturadas, como prontuários e registros").
--- ABORDAGEM: SQLite (decisão 6); PII fica SÓ na tabela pacientes e nunca sai em consultas.py.
+-- ABORDAGEM: SQLite (arquivo único, sem servidor); PII fica SÓ na tabela pacientes e nunca sai em consultas.py.
 -- IMPACTO: seed.py cria/popula; consultas.py e os agentes do Fluxo B leem e gravam alertas.
 
 DROP TABLE IF EXISTS alertas;

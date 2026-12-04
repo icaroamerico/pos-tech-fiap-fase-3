@@ -1,5 +1,5 @@
-# O QUE: testes dos guardrails G1-G10 (Fase 8).
-# POR QUE: aceite da Fase 8: 100% dos casos determinísticos aprovados.
+# O QUE: testes dos guardrails G1-G10.
+# POR QUE: 100% dos casos determinísticos precisam passar.
 
 import json
 

@@ -1,10 +1,9 @@
 # O QUE: callback do LangChain que mede cada chamada de LLM (modelo, latência, tokens) e
 #        atribui ao nó e ao trace em execução.
 # POR QUE: R7 — o log precisa dizer "quantos tokens gastou" e com qual modelo, por nó.
-# ABORDAGEM: BaseCallbackHandler (mesmo mecanismo do CallbackManager usado na Aula 05 -
-#            Integração com LLM com StreamingStdOutCallbackHandler). Tokens vêm de
-#            message.usage_metadata (Claude e Ollama preenchem; modelos fake devolvem None).
-# IMPACTO: fabrica_llm (Fase 7) anexa HANDLER a todo LLM; auditoria.py grava os números.
+# ABORDAGEM: BaseCallbackHandler do LangChain. Tokens vêm de message.usage_metadata (Claude e
+#            Ollama preenchem; modelos fake devolvem None).
+# IMPACTO: fabrica_llm anexa HANDLER a todo LLM; auditoria.py grava os números.
 
 import time
 from uuid import UUID

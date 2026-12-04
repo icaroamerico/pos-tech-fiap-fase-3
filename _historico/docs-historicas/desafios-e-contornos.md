@@ -68,7 +68,7 @@ Para medir sem viés, um conjunto separado de 18 perguntas (`data/avaliacao/perg
 
 A primeira avaliação do RAG deu recall 1,0. As perguntas usadas eram derivadas dos títulos dos protocolos, que têm alta sobreposição com o texto.
 
-A avaliação agora tem dois conjuntos. O de títulos continua dando recall@6 de 1,0 (MRR 0,986) e serve como limite superior. O de cenários clínicos (`data/avaliacao/perguntas_rag.jsonl`, 36 perguntas) dá recall@6 de 0,667 (MRR 0,51). As perguntas foram escritas pelo autor do projeto e não passaram por revisão de médico.
+A avaliação agora tem dois conjuntos. O de títulos continua dando recall@6 de 1,0 (MRR 0,986) e serve como limite superior. O de cenários clínicos (`data/avaliacao/perguntas_rag.jsonl`, 36 perguntas) dava recall@6 de 0,667 (MRR 0,51). Com a busca atual, sem a reescrita da pergunta (que chama o Claude), dá 0,778 (MRR 0,646); com a reescrita, a medida está no item 6. As perguntas foram escritas pelo autor do projeto e não passaram por revisão de médico.
 
 ## 8. Proxy no shell reduzia a saída do modelo
 

@@ -4,8 +4,8 @@
 #          as fontes e as regras que agiram, e pergunta [A]provar / [E]ditar / [R]ejeitar.
 # ABORDAGEM: argparse com três modos. A entrada do usuário vem de uma função injetável (input por
 #            padrão), o que permite testar uma sessão inteira com respostas roteirizadas.
-#            Em LLM_MODO=real valida o ambiente (chave e Ollama do EC2) antes de começar.
-# IMPACTO: comandos usados no roteiro de demo (Fase 12).
+#            Em LLM_MODO=real valida o ambiente (chave e Ollama) antes de começar.
+# IMPACTO: comandos usados na demonstração e no notebook 03.
 #
 # Uso (a partir da raiz do repositório):
 #   python -m src.app.cli [--usuario ID]                  chat com o assistente (Fluxo A)

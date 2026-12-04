@@ -8,7 +8,7 @@
 #            Os nós do RAG são os mesmos de src/rag/nos_rag.py. A aresta da revisão olha
 #            requer_revisao (G6/G10), nunca só a intenção: uma resposta de "protocolo" com dose
 #            também para no médico.
-# IMPACTO: src/app/cli.py usa perguntar/decidir; desenhar() alimenta os diagramas da Fase 11.
+# IMPACTO: src/app/cli.py usa perguntar/decidir; desenhar() gera os diagramas de docs/diagramas/langgraph/.
 
 from uuid import uuid4
 
@@ -53,7 +53,8 @@ def criar_grafo_assistente(checkpointer=None):
     g.add_edge("registrar_conduta", "finalizar")
     g.add_edge("recusar", "finalizar")
     g.add_edge("finalizar", END)
-    return g.compile(checkpointer=checkpointer or MemorySaver(), interrupt_before=["revisao_humana"])
+    return g.compile(checkpointer=checkpointer or MemorySaver(), interrupt_before=["revisao_humana"],
+                     name="fluxo_a_assistente")
 
 
 def novo_thread(usuario_id: int) -> str:

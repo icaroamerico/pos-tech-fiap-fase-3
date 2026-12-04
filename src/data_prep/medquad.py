@@ -1,6 +1,6 @@
 # O QUE: lê o repositório MedQuAD (clonado em data/raw/MedQuAD), extrai pares pergunta/resposta com a
 #        URL de origem e seleciona uma amostra reprodutível das fontes clínicas coerentes com os protocolos.
-# POR QUE: R1 (dataset público sugerido no PDF) e I12 (declarar o ponto de partida). A URL de cada
+# POR QUE: R1 (dataset público sugerido no enunciado) e registro do ponto de partida. A URL de cada
 #          par vira a fonte citada no treino, o que sustenta a explainability.
 # ABORDAGEM: parse de XML com ElementTree (biblioteca padrão); seleção com random.Random(seed) para
 #            reprodutibilidade. A tradução para PT-BR NÃO é feita aqui (custo); fica em gerar_sinteticos.py.

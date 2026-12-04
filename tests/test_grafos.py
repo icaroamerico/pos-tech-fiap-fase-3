@@ -1,6 +1,6 @@
-# O QUE: testa os dois grafos da Fase 7 (assistente e atendimento) e a CLI, com LLM fake,
+# O QUE: testa os dois grafos (assistente e atendimento) e a CLI, com LLM fake,
 #        banco temporário e índice FAISS montado com os documentos de tests/fixtures.
-# POR QUE: aceite da Fase 7: protocolo responde com fonte e disclaimer; pergunta de paciente usa o
+# POR QUE: protocolo responde com fonte e disclaimer; pergunta de paciente usa o
 #          prontuário atual; conduta pausa e só termina com a decisão do médico; atendimento 12 grava
 #          alertas e pausa; estado zerado a cada turno; decisões inválidas não mexem no thread.
 # OBS: datas de exame são relativas a 2026-11-18 e a contagem de dias usa a data de hoje; por isso

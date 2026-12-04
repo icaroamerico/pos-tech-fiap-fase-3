@@ -1,8 +1,9 @@
 # O QUE: carrega o índice FAISS e cria o retriever MMR.
 # POR QUE: trazer trechos relevantes SEM repetir o mesmo conteúdo (diversidade de fontes).
-# ABORDAGEM: LangGraph Aula 03 ("Relevância vs. Diversidade (MMR)"): search_type="mmr",
-#            k=6, fetch_k=20, lambda_mult=0.7 (valores da aula). Busca expandida usa k/fetch_k maiores.
-# IMPACTO: nos_rag.retrieve_documents usa criar_retriever; trocar parâmetros aqui afeta precision@k (Fase 10).
+# ABORDAGEM: MMR (equilíbrio entre relevância e diversidade): search_type="mmr", k=6, fetch_k=20,
+#            lambda_mult=0.7. Busca expandida usa k/fetch_k maiores.
+# IMPACTO: nos_rag.retrieve_documents usa criar_retriever; trocar parâmetros aqui muda o recall@k
+#          medido em src/avaliacao/avaliar_rag.py.
 
 import re
 from functools import lru_cache

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # O QUE: liga, conecta (túnel), mostra o status e desliga a instância EC2 que serve o Ollama.
 # POR QUE: o LLM (base e fine-tuned) roda numa GPU T4 no EC2; o Mac de 8 GB era lento demais.
-# ABORDAGEM: [fora das aulas: AWS CLI + túnel SSH]. O Ollama escuta só em 127.0.0.1 na instância;
+# ABORDAGEM: AWS CLI + túnel SSH. O Ollama escuta só em 127.0.0.1 na instância;
 #            o acesso é sempre por túnel (a porta 11434 nunca é aberta no security group).
 # IMPACTO: config.OLLAMA_BASE_URL (http://localhost:11435) passa a responder; todo ChatOllama
 #          do projeto usa esse endereço. Desligar ao fim evita custo (~US$0,53/h ligado).

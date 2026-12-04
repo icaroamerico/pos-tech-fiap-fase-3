@@ -1,7 +1,7 @@
 # O QUE: cria o banco SQLite do zero (schema.sql) e carrega os CSVs sintéticos.
 # POR QUE: R4. Qualquer pessoa que clonar o repositório recria o MESMO banco com um comando.
-# ABORDAGEM: sqlite3 + csv da biblioteca padrão; conexão no padrão conectar_db() da
-#            Aula 06 - Criação de Agents (lá com psycopg2/Postgres; aqui SQLite, decisão 6).
+# ABORDAGEM: sqlite3 + csv da biblioteca padrão; uma função conectar_db() concentra a conexão
+#            (SQLite: arquivo único, sem servidor).
 # IMPACTO: data/hospital.db passa a existir para consultas.py, os grafos e os testes.
 #
 # Uso: python -m src.db.seed
@@ -18,7 +18,7 @@ TABELAS = ["pacientes", "usuarios", "exames", "medicacoes", "alergias", "interna
 
 
 def conectar_db(caminho: Path | str | None = None) -> sqlite3.Connection:
-    """Mesmo papel do conectar_db() da Aula 06; row_factory devolve dicts por nome de coluna."""
+    """Abre a conexão com o banco; row_factory devolve dicts por nome de coluna."""
     # Sem caminho, lê config.DB_PATH na hora da chamada: os testes trocam esse valor em tempo de execução.
     con = sqlite3.connect(caminho or config.DB_PATH)
     con.row_factory = sqlite3.Row

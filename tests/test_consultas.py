@@ -1,5 +1,5 @@
-# O QUE: testa o banco e as consultas do prontuário (Fase 5).
-# POR QUE: aceite da Fase 5: resumo sem PII, dado novo aparece (I14), fonte presente, casos da demo.
+# O QUE: testa o banco e as consultas do prontuário.
+# POR QUE: resumo sem PII, exame novo aparece na consulta seguinte, fonte presente, casos da demo.
 
 import sys
 from datetime import date, timedelta

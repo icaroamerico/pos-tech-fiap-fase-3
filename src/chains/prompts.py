@@ -3,11 +3,10 @@
 # POR QUE: R3/R5/R6. O system prompt é usado IGUAL no treino (montar_dataset.py) e na
 #          inferência (gerar_resposta); se mudar entre os dois, o modelo pequeno "esquece" o
 #          hábito aprendido (citar Fonte:).
-# ABORDAGEM: estrutura GOALS / Constraints / Commands / Resources / Performance Evaluation da
-#            POSTECH Aula 4 (prompt estilo AutoGPT); prompt de geração no estilo da
-#            LangGraph Aula 03 ("use apenas o contexto; se não souber, diga"); PromptTemplate
-#            da Aula 03 - Prompts e Aula 01 de LangChain.
-# IMPACTO: única fonte dos prompts; Fases 2 (dataset), 6 (RAG), 7 (grafos) e 8 (guardrails) importam daqui.
+# ABORDAGEM: system prompt com a estrutura Goals / Constraints / Commands / Resources / Performance
+#            Evaluation (estilo AutoGPT); o prompt de geração manda usar apenas o contexto e dizer quando
+#            não há base; PromptTemplate do LangChain.
+# IMPACTO: única fonte dos prompts; o dataset, o RAG, os grafos e os guardrails importam daqui.
 
 from langchain_core.prompts import ChatPromptTemplate, PromptTemplate
 
@@ -50,7 +49,7 @@ PROMPT_GERACAO = ChatPromptTemplate.from_messages([
               "PERGUNTA: {pergunta}"),
 ])
 
-# Roteador (conceito RouterChain da Aula 04 - Chains, implementado em LCEL).
+# Roteador (conceito de RouterChain, implementado em LCEL).
 PROMPT_CLASSIFICADOR = PromptTemplate.from_template(
     "Classifique a pergunta de um médico em UMA intenção:\n"
     "- protocolo: dúvida sobre protocolo, procedimento ou conduta geral, sem paciente específico\n"
@@ -73,7 +72,7 @@ PROMPT_REESCRITA_BUSCA = PromptTemplate.from_template(
     "Pergunta: {pergunta}"
 )
 
-# Filtro de relevância em lote (variação da LangGraph Aula 03, uma chamada para todos os trechos).
+# Filtro de relevância em lote (uma chamada para todos os trechos, em vez de uma por trecho).
 PROMPT_FILTRO_RELEVANCIA = PromptTemplate.from_template(
     "Avalie se cada trecho é relevante para responder à pergunta. Dê nota de 0 a 10.\n"
     "Pergunta: {pergunta}\n\nTrechos:\n{trechos}\n\n"
